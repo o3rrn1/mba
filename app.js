@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MBA (@mba.iiq) — V3 Scroll-Driven Cinema Choreography & Interactive Engine
+   MBA (@mba.iiq) — Apple Pro Keynote Interactive Scroll & Configurator Engine
    ========================================================================== */
 (() => {
   const WHATSAPP_NUMBER = "9647718046415";
@@ -20,116 +20,78 @@
   let selectedService = "car";
   let selectedCityAr = "بغداد";
   let selectedCityEn = "Baghdad";
+  let activeStageSvc = "car";
 
   const htmlEl = document.documentElement;
   const langBtn = document.getElementById("langToggle");
   const navbar = document.getElementById("navbar");
   const progressBar = document.getElementById("scrollProgressBar");
-  const hudTimecode = document.getElementById("hudTimecode");
 
-  // Hero parallax nodes
+  // Apple Scroll Choreography Elements
   const heroEl = document.getElementById("top");
-  const heroStage = document.getElementById("heroStage");
-  const heroInner = document.getElementById("heroInner");
-  const scrollCue = document.getElementById("scrollCue");
+  const heroCopy = document.getElementById("heroCopy");
+  const heroFrame = document.getElementById("heroCinemaFrame");
 
-  // Sticky Scroll-Scrubbed Cinema Wall nodes
-  const reelWall = document.getElementById("reelwall");
-  const trackA = document.getElementById("reelTrackA");
-  const trackB = document.getElementById("reelTrackB");
-  const rwFill = document.getElementById("rwScrubFill");
-  const rwPct = document.getElementById("rwScrubPct");
-
-  // Archive Parallax columns
-  const parallaxCols = Array.from(document.querySelectorAll(".archive-col[data-parallax]"));
+  const hlSection = document.getElementById("highlights");
+  const hlTrack = document.getElementById("hlTrack");
+  const hlFill = document.getElementById("hlProgressFill");
+  const hlPrev = document.getElementById("hlPrev");
+  const hlNext = document.getElementById("hlNext");
 
   // =========================================================================
-  // 1. MASTER 60FPS SCROLL-DRIVEN CHOREOGRAPHY (Smooth Inertial Lerp Engine)
+  // 1. 60FPS APPLE-STYLE SMOOTH SCROLL CHOREOGRAPHY
   // =========================================================================
-  let targetY = window.scrollY;
   let smoothY = window.scrollY;
-  let smoothSkew = 0;
-
+  let manualOffset = 0;
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-  function formatTimecode(progress) {
-    const totalFrames = Math.floor(progress * 24 * 24); // 24s @ 24fps
-    const ff = String(totalFrames % 24).padStart(2, "0");
-    const ss = String(Math.floor(totalFrames / 24) % 60).padStart(2, "0");
-    const mm = String(Math.floor(totalFrames / (24 * 60))).padStart(2, "0");
-    return `TC 00:${mm}:${ss}:${ff}`;
-  }
-
-  function renderScrollFrame() {
-    targetY = window.scrollY;
-    const prevY = smoothY;
-    smoothY += (targetY - smoothY) * 0.11;
-    const vel = targetY - prevY;
-    const targetSkew = Math.max(-5, Math.min(5, vel * 0.08));
-    smoothSkew += (targetSkew - smoothSkew) * 0.12;
+  function scrollTick() {
+    const targetY = window.scrollY;
+    smoothY += (targetY - smoothY) * 0.12;
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const globalProg = clamp01(smoothY / maxScroll);
-
-    // A. Top Progress Laser & Camera Timecode
     progressBar.style.width = `${(globalProg * 100).toFixed(2)}%`;
-    if (hudTimecode) hudTimecode.textContent = formatTimecode(globalProg);
     navbar.classList.toggle("scrolled", smoothY > 24);
 
-    // B. Hero Scroll-Zoom & Depth Parallax
-    if (!isStatic && heroEl) {
-      const heroH = heroEl.offsetHeight || 800;
-      const hp = clamp01(smoothY / heroH);
-      heroStage.style.transform = `scale(${(1 + hp * 0.14).toFixed(4)}) translate3d(0, ${(hp * 48).toFixed(1)}px, 0)`;
-      heroStage.style.opacity = (1 - hp * 0.55).toFixed(3);
-      heroInner.style.transform = `translate3d(0, ${(-hp * 65).toFixed(1)}px, 0)`;
-      heroInner.style.opacity = (1 - hp * 1.15).toFixed(3);
-      if (scrollCue) scrollCue.style.opacity = (1 - hp * 3).toFixed(3);
+    // A. Apple Keynote Hero Cinema Frame Expand on Scroll
+    if (!isStatic && heroEl && heroFrame && heroCopy) {
+      const p = clamp01(smoothY / 520);
+      const scale = 0.94 + p * 0.08; // Smoothly grows from 0.94 -> 1.02 as you scroll into the reel
+      const rad = 28 - p * 10;       // Crisp subtle radius tightening
+      heroFrame.style.transform = `scale(${scale.toFixed(4)})`;
+      heroFrame.style.borderRadius = `${rad.toFixed(1)}px`;
+      heroCopy.style.transform = `translate3d(0, ${(-p * 36).toFixed(1)}px, 0)`;
+      heroCopy.style.opacity = (1 - p * 0.82).toFixed(3);
     }
 
-    // C. Sticky Dual-Track Horizontal Cinema Scrub + Momentum Skew
-    if (!isStatic && reelWall && trackA && trackB) {
-      const rect = reelWall.getBoundingClientRect();
-      const scrollable = Math.max(1, reelWall.offsetHeight - window.innerHeight);
+    // B. Sticky "Get the highlights." Horizontal Carousel Scrub
+    if (!isStatic && hlSection && hlTrack) {
+      const rect = hlSection.getBoundingClientRect();
+      const scrollable = Math.max(1, hlSection.offsetHeight - window.innerHeight);
       const rp = clamp01(-rect.top / scrollable);
-
-      const vw = window.innerWidth;
-      const maxShiftA = Math.max(0, trackA.scrollWidth - vw + 48);
-      const maxShiftB = Math.max(0, trackB.scrollWidth - vw + 48);
-
-      // Track A glides left-to-right (-maxShift -> 0), Track B glides right-to-left (0 -> -maxShift)
-      const xA = -maxShiftA * (1 - rp);
-      const xB = -maxShiftB * rp;
-      const sk = Math.abs(smoothSkew) < 0.04 ? 0 : smoothSkew;
-
-      trackA.style.transform = `translate3d(${xA.toFixed(1)}px, 0, 0) skewX(${sk.toFixed(2)}deg)`;
-      trackB.style.transform = `translate3d(${xB.toFixed(1)}px, 0, 0) skewX(${(-sk).toFixed(2)}deg)`;
-
-      if (rwFill) rwFill.style.width = `${(rp * 100).toFixed(1)}%`;
-      if (rwPct) rwPct.textContent = `${String(Math.round(rp * 100)).padStart(2, "0")}%`;
-    }
-
-    // D. 3-Column Archive Depth Parallax (Desktop only)
-    if (!isStatic && window.innerWidth > 1024 && parallaxCols.length) {
-      const archiveSec = document.getElementById("portfolio");
-      if (archiveSec) {
-        const aRect = archiveSec.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (aRect.top < vh && aRect.bottom > 0) {
-          const ap = clamp01((vh - aRect.top) / (vh + aRect.height)) - 0.5; // -0.5 .. +0.5
-          parallaxCols.forEach((col) => {
-            const amp = parseFloat(col.dataset.parallax || "0");
-            col.style.transform = `translate3d(0, ${(ap * amp * 2).toFixed(1)}px, 0)`;
-          });
-        }
+      const maxShift = Math.max(0, hlTrack.scrollWidth - window.innerWidth + 24);
+      const rawX = rp * maxShift + manualOffset;
+      const clampedX = Math.max(0, Math.min(maxShift, rawX));
+      hlTrack.style.transform = `translate3d(${(-clampedX).toFixed(1)}px, 0, 0)`;
+      if (hlFill) {
+        const pct = maxShift > 0 ? (clampedX / maxShift) * 100 : 0;
+        hlFill.style.width = `${pct.toFixed(1)}%`;
       }
-    } else if (parallaxCols.length) {
-      parallaxCols.forEach((col) => { col.style.transform = ""; });
     }
 
-    requestAnimationFrame(renderScrollFrame);
+    requestAnimationFrame(scrollTick);
   }
-  requestAnimationFrame(renderScrollFrame);
+  requestAnimationFrame(scrollTick);
+
+  // Apple Carousel Prev / Next glass buttons gently scroll within the sticky section
+  function nudgeHighlights(delta) {
+    if (!hlSection) return;
+    const target = window.scrollY + delta;
+    window.scrollTo({ top: target, behavior: "smooth" });
+  }
+  if (hlPrev) hlPrev.addEventListener("click", () => nudgeHighlights(-340));
+  if (hlNext) hlNext.addEventListener("click", () => nudgeHighlights(340));
 
   // =========================================================================
   // 2. SMART LAZY VIDEO AUTOPLAY (Only decodes visible videos -> silky 60fps!)
@@ -148,84 +110,85 @@
           }
         });
       },
-      { rootMargin: "160px 0px", threshold: 0.05 }
+      { rootMargin: "180px 0px", threshold: 0.05 }
     );
     autoVids.forEach((v) => vidObs.observe(v));
   }
 
   // =========================================================================
-  // 3. INTERACTIVE LIVE-VIDEO SERVICES STAGE (Hover + Tap + Scroll-Spy)
+  // 3. APPLE SLIDING GLASS SEGMENTED TABS FOR SERVICES
   // =========================================================================
-  const svcRows = Array.from(document.querySelectorAll(".svc-row"));
+  const tabsWrap = document.getElementById("serviceTabs");
+  const tabBtns = Array.from(document.querySelectorAll("#serviceTabs .apple-tab"));
+  const tabGlider = document.getElementById("tabGlider");
   const serviceVideo = document.getElementById("serviceVideo");
-  const serviceMonitor = document.getElementById("serviceMonitor");
-  const monitorScreen = serviceMonitor?.querySelector(".monitor-screen");
-  const monitorCode = document.getElementById("monitorCode");
-  const monitorTag = document.getElementById("monitorTag");
-  const monitorBookBtn = document.getElementById("monitorBookBtn");
-  let activeMonitorSvc = "car";
+  const serviceVideoWrap = document.getElementById("serviceVideoWrap");
+  const stageTitle = document.getElementById("stageTitle");
+  const stageDesc = document.getElementById("stageDesc");
+  const stageBookBtn = document.getElementById("stageBookBtn");
 
-  function activateServiceStage(row) {
-    if (!row) return;
-    const svc = row.dataset.service;
-    svcRows.forEach((r) => r.classList.toggle("active", r === row));
-    const idx = svcRows.indexOf(row) + 1;
-    if (monitorCode) monitorCode.textContent = `${String(idx).padStart(2, "0")} / 05`;
-    if (monitorTag) {
-      monitorTag.textContent = currentLang === "ar" ? row.dataset.tagAr : row.dataset.tagEn;
-    }
+  function positionGlider(btn) {
+    if (!tabGlider || !tabsWrap || !btn || window.innerWidth <= 720) return;
+    const wrapRect = tabsWrap.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    tabGlider.style.left = `${(btnRect.left - wrapRect.left).toFixed(1)}px`;
+    tabGlider.style.width = `${btnRect.width.toFixed(1)}px`;
+  }
 
-    if (svc !== activeMonitorSvc && serviceVideo && row.dataset.vid) {
-      activeMonitorSvc = svc;
-      if (monitorScreen) monitorScreen.classList.add("switching");
+  function activateServiceTab(btn) {
+    if (!btn) return;
+    tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    positionGlider(btn);
+
+    const svc = btn.dataset.service;
+    if (stageTitle) stageTitle.textContent = currentLang === "ar" ? btn.dataset.titleAr : btn.dataset.titleEn;
+    if (stageDesc) stageDesc.textContent = currentLang === "ar" ? btn.dataset.descAr : btn.dataset.descEn;
+
+    if (svc !== activeStageSvc && serviceVideo && btn.dataset.vid) {
+      activeStageSvc = svc;
+      if (serviceVideoWrap) serviceVideoWrap.classList.add("switching");
       setTimeout(() => {
-        serviceVideo.poster = row.dataset.poster || "";
-        serviceVideo.src = row.dataset.vid;
+        serviceVideo.poster = btn.dataset.poster || "";
+        serviceVideo.src = btn.dataset.vid;
         serviceVideo.load();
         const p = serviceVideo.play();
         if (p && p.catch) p.catch(() => {});
-        if (monitorScreen) monitorScreen.classList.remove("switching");
-      }, 110);
+        if (serviceVideoWrap) serviceVideoWrap.classList.remove("switching");
+      }, 120);
     }
   }
 
-  svcRows.forEach((row) => {
-    row.addEventListener("mouseenter", () => activateServiceStage(row));
-    row.addEventListener("focus", () => activateServiceStage(row));
-    row.addEventListener("click", (e) => {
-      if (e.target.closest(".svc-pick-btn")) return;
-      activateServiceStage(row);
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => activateServiceTab(btn));
+    btn.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(hover: hover)").matches) activateServiceTab(btn);
     });
   });
 
-  // Scroll-spy for services rows on mobile & desktop scroll!
-  if (!isStatic && "IntersectionObserver" in window) {
-    const svcObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) activateServiceStage(entry.target);
-        });
-      },
-      { rootMargin: "-38% 0px -42% 0px", threshold: 0.1 }
-    );
-    svcRows.forEach((r) => svcObs.observe(r));
-  }
-
-  function jumpToBooking(svcVal) {
-    setService(svcVal);
-    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => document.getElementById("clientName")?.focus(), 550);
-  }
-
-  document.querySelectorAll(".svc-pick-btn").forEach((btn) => {
-    btn.addEventListener("click", () => jumpToBooking(btn.dataset.service));
+  window.addEventListener("resize", () => {
+    const active = document.querySelector("#serviceTabs .apple-tab.active");
+    if (active) positionGlider(active);
   });
-  if (monitorBookBtn) {
-    monitorBookBtn.addEventListener("click", () => jumpToBooking(activeMonitorSvc));
+
+  if (stageBookBtn) {
+    stageBookBtn.addEventListener("click", () => {
+      setService(activeStageSvc);
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("clientName")?.focus(), 550);
+    });
+  }
+
+  // Initial glider position after font/layout settle
+  requestAnimationFrame(() => positionGlider(tabBtns[0]));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const act = document.querySelector("#serviceTabs .apple-tab.active");
+      if (act) positionGlider(act);
+    });
   }
 
   // =========================================================================
-  // 4. REFINED 10-SECOND WHATSAPP BOOKING COCKPIT
+  // 4. APPLE CONFIGURATOR — 10-SECOND WHATSAPP BOOKING
   // =========================================================================
   const clientName = document.getElementById("clientName");
   const carModel = document.getElementById("carModel");
@@ -276,26 +239,26 @@
       waTime.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
     const hasDetails = Boolean(clientName.value.trim() || carModel.value.trim());
-    if (step2) step2.classList.toggle("done", hasDetails);
-    if (step3) step3.classList.toggle("done", hasDetails);
+    if (step2) step2.classList.toggle("active", hasDetails);
+    if (step3) step3.classList.toggle("active", hasDetails);
   }
 
   function setService(val) {
     if (!SERVICE_MAP[val]) return;
     selectedService = val;
-    document.querySelectorAll("#serviceChips .seg-btn").forEach((b) => {
+    document.querySelectorAll("#serviceChips .cfg-opt").forEach((b) => {
       b.classList.toggle("active", b.dataset.val === val);
     });
     updatePreview();
   }
 
-  document.querySelectorAll("#serviceChips .seg-btn").forEach((b) => {
+  document.querySelectorAll("#serviceChips .cfg-opt").forEach((b) => {
     b.addEventListener("click", () => setService(b.dataset.val));
   });
 
-  document.querySelectorAll("#cityChips .city-btn").forEach((b) => {
+  document.querySelectorAll("#cityChips .cpill").forEach((b) => {
     b.addEventListener("click", () => {
-      document.querySelectorAll("#cityChips .city-btn").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll("#cityChips .cpill").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
       selectedCityAr = b.dataset.city;
       selectedCityEn = b.dataset.cityEn;
@@ -316,14 +279,14 @@
   });
 
   // =========================================================================
-  // 5. ARCHIVE FILTERING
+  // 5. GALLERY FILTER PILLS
   // =========================================================================
-  document.querySelectorAll("#portfolioFilters .ftab").forEach((btn) => {
+  document.querySelectorAll("#portfolioFilters .fpill").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#portfolioFilters .ftab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#portfolioFilters .fpill").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const filter = btn.dataset.filter;
-      document.querySelectorAll("#archiveGrid .arch-tile").forEach((tile) => {
+      document.querySelectorAll("#archiveGrid .bento-card").forEach((tile) => {
         const cats = (tile.dataset.cats || "").split(" ");
         const show = filter === "all" || cats.includes(filter);
         tile.classList.toggle("hidden", !show);
@@ -332,7 +295,7 @@
   });
 
   // =========================================================================
-  // 6. 3D MAGNETIC TILT + CURSOR SPOTLIGHT + TOUCH PORTRAIT ON CREW CARDS
+  // 6. SUBTLE 3D TILT + PORTRAIT REVEAL ON CREW CARDS
   // =========================================================================
   const crewCards = document.querySelectorAll(".tilt-card");
   if (urlParams.has("preview_portraits")) {
@@ -342,18 +305,11 @@
     card.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      const rx = ((y / r.height) - 0.5) * -10;
-      const ry = ((x / r.width) - 0.5) * 10;
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.015)`;
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
     });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-    });
-    // On touch devices: first tap reveals member portrait, second tap opens Instagram
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
     card.addEventListener("click", (e) => {
       if (window.matchMedia("(hover: none)").matches && !card.classList.contains("show-portrait")) {
         e.preventDefault();
@@ -364,7 +320,7 @@
   });
 
   // =========================================================================
-  // 7. CINEMA LIGHTBOX (PHOTO + LOOPING VIDEO)
+  // 7. FROSTED FULLSCREEN LIGHTBOX (PHOTO + LOOPING VIDEO)
   // =========================================================================
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -413,7 +369,26 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
   // =========================================================================
-  // 8. BILINGUAL INSTANT SWITCHER (AR RTL <-> EN LTR)
+  // 8. PROGRESSIVE SCROLL REVEAL
+  // =========================================================================
+  if (!isStatic && "IntersectionObserver" in window) {
+    htmlEl.classList.add("js-reveal");
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
+  }
+
+  // =========================================================================
+  // 9. BILINGUAL SWITCHER (AR RTL <-> EN LTR)
   // =========================================================================
   function applyLanguage(lang) {
     currentLang = lang;
@@ -433,9 +408,11 @@
       inp.placeholder = lang === "ar" ? inp.dataset.phAr : inp.dataset.phEn;
     });
 
-    const activeRow = document.querySelector(".svc-row.active");
-    if (activeRow && monitorTag) {
-      monitorTag.textContent = lang === "ar" ? activeRow.dataset.tagAr : activeRow.dataset.tagEn;
+    const activeTab = document.querySelector("#serviceTabs .apple-tab.active");
+    if (activeTab) {
+      if (stageTitle) stageTitle.textContent = lang === "ar" ? activeTab.dataset.titleAr : activeTab.dataset.titleEn;
+      if (stageDesc) stageDesc.textContent = lang === "ar" ? activeTab.dataset.descAr : activeTab.dataset.descEn;
+      requestAnimationFrame(() => positionGlider(activeTab));
     }
     updatePreview();
   }
