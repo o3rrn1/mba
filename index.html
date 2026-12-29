@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MBA — Motion Becomes Art.</title>
   <meta name="description" content="MBA (@mba.iiq) — وكالة التصوير السينمائي وإنتاج 3D CGI للسيارات في العراق والشرق الأوسط." />
-  <meta name="theme-color" content="#12090D" />
+  <meta name="theme-color" content="#08070B" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MBA — Motion Becomes Art." />
   <meta property="og:description" content="السيارات. بعدسة سينمائية. احجز جلستك أو باقة معرضك خلال 10 ثواني — العراق والخليج." />
@@ -14,57 +14,49 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/mba-favicon.png" />
 
-  <!-- Clean Apple-Grade Modern Typography -->
+  <!-- Bespoke Anti-AI Editorial Typography (Readex Pro + Tajawal + Syne + Space Grotesk + Instrument Serif + Space Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Readex+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== LIVING INTERACTIVE PHOTO & MOTION BACKDROP ENGINE ==================== -->
-  <!-- Full-viewport reactive background that smoothly crossfades real MBA photography, reacts to mouse 3D drift & scroll, and morphs live on card hover! -->
-  <div class="living-stage" id="livingStage" aria-hidden="true">
-    <div class="stage-layer active" id="stageLayerA" style="background-image:url('assets/photos/ferrari_488_baghdad.jpg');"></div>
-    <div class="stage-layer" id="stageLayerB" style="background-image:url('assets/photos/porsche_motion_blur.jpg');"></div>
-    <canvas id="bokehCanvas" class="bokeh-canvas"></canvas>
-    <div class="stage-atmosphere"></div>
-    <div class="cursor-aura" id="cursorAura"></div>
-  </div>
+  <!-- Film Grain Atmosphere -->
+  <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Ultra-Thin Top Scroll Progress Bar -->
+  <!-- Live Scroll Telemetry Laser -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Apple VisionOS Floating Liquid-Glass Navigation Bar -->
+  <!-- Minimal Floating Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <div class="nav-pill-shell">
-        <a href="#top" class="brand-lockup" aria-label="MBA Home">
-          <img src="assets/mba-monogram-red.png" alt="MBA" class="nav-monogram" />
-          <img src="assets/mba-logo-white.png" alt="MBA" class="nav-wordmark" />
-          <span class="verified-dot" title="@mba.iiq">✓</span>
-        </a>
+      <a href="#top" class="brand-lockup" aria-label="MBA Home">
+        <img src="assets/mba-monogram-red.png" alt="MBA" class="nav-monogram" />
+        <img src="assets/mba-logo-white.png" alt="MBA" class="nav-wordmark" />
+        <span class="verified-dot" title="@mba.iiq">✓</span>
+      </a>
 
-        <nav class="nav-links" aria-label="Navigation">
-          <a href="#highlights" data-ar="الحركة" data-en="Motion">الحركة</a>
-          <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
-          <a href="#portfolio" data-ar="المعرض" data-en="Gallery">المعرض</a>
-          <a href="#booking" data-ar="الحجز" data-en="Book">الحجز</a>
-          <a href="#team" data-ar="الفريق" data-en="Team">الفريق</a>
-        </nav>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#reelwall" data-ar="الحركة" data-en="Motion">الحركة</a>
+        <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+        <a href="#portfolio" data-ar="الأرشيف" data-en="Archive">الأرشيف</a>
+        <a href="#booking" data-ar="الحجز" data-en="Book">الحجز</a>
+        <a href="#team" data-ar="الفريق" data-en="Crew">الفريق</a>
+      </nav>
 
-        <div class="nav-actions">
-          <button id="langToggle" class="btn-lang" type="button" aria-label="Switch Language">EN</button>
-          <a href="#booking" class="pill-btn pill-red pill-sm" data-ar="احجز الآن" data-en="Book">احجز الآن</a>
-        </div>
+      <div class="nav-actions">
+        <span class="hud-tc" id="hudTimecode" dir="ltr" aria-hidden="true">TC 00:00:00:00</span>
+        <button id="langToggle" class="btn-lang" type="button" aria-label="Toggle Language">EN</button>
+        <a href="#booking" class="btn btn-red btn-sm" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 01. FULL-BLEED LIVE CINEMA HERO (NO BLACK BOX!) ==================== -->
-  <section class="hero" id="top" data-bg="assets/photos/ferrari_488_baghdad.jpg">
-    <div class="hero-video-backdrop" id="heroVideoBackdrop">
+  <!-- ==================== 01. CINEMA VIDEO HERO (SCROLL-DRIVEN ZOOM & DEPTH) ==================== -->
+  <section class="hero" id="top">
+    <div class="hero-stage" id="heroStage">
       <video
         class="hero-video"
         id="heroVideo"
@@ -77,541 +69,583 @@
       >
         <source src="assets/videos/hero_showreel.mp4" type="video/mp4" />
       </video>
-      <div class="hero-color-grade"></div>
-    </div>
-
-    <!-- Floating Parallax Micro-Frames reacting to mouse & scroll -->
-    <div class="hero-floaters" id="heroFloaters" aria-hidden="true">
-      <div class="floater fl-1" data-depth="18">
-        <img src="assets/photos/ferrari_488_baghdad.jpg" alt="" />
-      </div>
-      <div class="floater fl-2" data-depth="-22">
-        <img src="assets/photos/porsche_motion_blur.jpg" alt="" />
-      </div>
-      <div class="floater fl-3" data-depth="14">
-        <img src="assets/photos/toyota_gr86_night.jpg" alt="" />
-      </div>
-      <div class="floater fl-4" data-depth="-16">
-        <img src="assets/photos/don_blue_smoke_drift.jpg" alt="" />
-      </div>
+      <div class="hero-vignette"></div>
+      <div class="hero-scan-glow"></div>
     </div>
 
     <div class="container hero-inner" id="heroInner">
-      <div class="hero-center">
-        <div class="glass-badge">
-          <span class="live-dot"></span>
-          <span data-ar="وكالة MBA للإنتاج البصري • العراق والخليج" data-en="MBA Automotive Cinema • Iraq &amp; GCC">
-            وكالة MBA للإنتاج البصري • العراق والخليج
-          </span>
+      <div class="hero-meta-bar">
+        <div class="rec-indicator" dir="ltr">
+          <span class="rec-dot"></span>
+          <span>REC // 4K CINEMA</span>
         </div>
+        <div class="hero-loc" data-ar="العراق • الخليج • الشرق الأوسط" data-en="IRAQ • GCC • MIDDLE EAST">
+          العراق • الخليج • الشرق الأوسط
+        </div>
+      </div>
 
+      <div class="hero-center">
         <img src="assets/mba-logo-white.png" alt="MBA" class="hero-wordmark" />
-        <p class="hero-slogan" dir="ltr">MOTION BECOMES ART.</p>
-
-        <h1 class="hero-title" data-ar="السيارات. بعدسة سينمائية." data-en="Automotive. Pure Cinema.">
+        <p class="hero-slogan" dir="ltr">MOTION BECOMES <em>Art.</em></p>
+        <h1 class="hero-headline" data-ar="السيارات. بعدسة سينمائية." data-en="Automotive. Pure Cinema.">
           السيارات. بعدسة سينمائية.
         </h1>
 
         <div class="hero-cta-row">
-          <a href="#booking" class="pill-btn pill-red pill-lg" data-ar="احجز جلستك بـ 10 ثواني" data-en="Book in 10 Seconds">
-            احجز جلستك بـ 10 ثواني
+          <a href="#booking" class="btn btn-red btn-lg">
+            <span data-ar="احجز بـ 10 ثواني" data-en="Book in 10s">احجز بـ 10 ثواني</span>
+            <span class="dir-arrow">←</span>
           </a>
-          <a href="https://wa.me/9647718046415?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20MBA%20%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1" target="_blank" rel="noopener" class="pill-btn pill-glass pill-lg">
-            <span data-ar="واتساب مباشر" data-en="Direct WhatsApp">واتساب مباشر</span>
+          <a href="https://wa.me/9647718046415?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20MBA%20%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+            <span data-ar="واتساب مباشر" data-en="WhatsApp">واتساب مباشر</span>
             <span dir="ltr">↗</span>
           </a>
         </div>
       </div>
 
-      <!-- Liquid-Glass Floating Proof Bar -->
-      <div class="hero-glass-metrics">
-        <div class="metric-cell">
-          <strong dir="ltr">133K<span>+</span></strong>
-          <span data-ar="مشاهدة / 90 يوم" data-en="90d Organic Views">مشاهدة / 90 يوم</span>
+      <div class="hero-footer-bar">
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong dir="ltr">133K<span>+</span></strong>
+            <small data-ar="مشاهدة / 90 يوم" data-en="90d Organic Views">مشاهدة / 90 يوم</small>
+          </div>
+          <div class="metric">
+            <strong dir="ltr">37.5K</strong>
+            <small data-ar="أعلى ريل معرض" data-en="Top Showroom Reel">أعلى ريل معرض</small>
+          </div>
+          <div class="metric">
+            <strong dir="ltr">04</strong>
+            <small data-ar="دول عربية" data-en="Countries">دول عربية</small>
+          </div>
+          <div class="metric">
+            <strong dir="ltr">4K<span>+</span>3D</strong>
+            <small data-ar="سينما و CGI" data-en="Cinema &amp; CGI">سينما و CGI</small>
+          </div>
         </div>
-        <div class="metric-cell">
-          <strong dir="ltr">37.5K</strong>
-          <span data-ar="أعلى ريل معرض" data-en="Top Showroom Reel">أعلى ريل معرض</span>
-        </div>
-        <div class="metric-cell">
-          <strong dir="ltr">04</strong>
-          <span data-ar="دول عربية" data-en="MENA Countries">دول عربية</span>
-        </div>
-        <div class="metric-cell">
-          <strong dir="ltr">4K<span>+</span>3D</strong>
-          <span data-ar="سينما و CGI" data-en="Cinema &amp; CGI">سينما و CGI</span>
-        </div>
+
+        <a href="#reelwall" class="scroll-cue" id="scrollCue">
+          <span data-ar="اسحب للاستكشاف" data-en="Scroll to Scrub">اسحب للاستكشاف</span>
+          <span class="scroll-line"></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 02. SPATIAL 3D SCROLL-SCRUBBED MOTION CAROUSEL ==================== -->
-  <section class="highlights-section" id="highlights" data-bg="assets/photos/porsche_motion_blur.jpg">
-    <div class="highlights-sticky">
-      <div class="container hl-header">
-        <div>
-          <span class="glass-kicker" data-ar="أبرز اللقطات الحية" data-en="Live Motion Highlights">أبرز اللقطات الحية</span>
-          <h2 class="sec-title" data-ar="كل فريم يتحرك وياك." data-en="Every frame moves with you.">
-            كل فريم يتحرك وياك.
-          </h2>
+  <!-- ==================== 02. STICKY SCROLL-SCRUBBED DUAL-TRACK CINEMA WALL ==================== -->
+  <section class="reelwall-section" id="reelwall">
+    <div class="reelwall-sticky">
+      <div class="container reelwall-header">
+        <div class="rw-title-block">
+          <span class="ed-tag" dir="ltr"><em>Showreel</em> — Live Motion</span>
+          <h2 class="sec-h2" data-ar="الحركة قبل الكلام." data-en="Motion Speaks First.">الحركة قبل الكلام.</h2>
         </div>
-
-        <div class="hl-controls" dir="ltr">
-          <button type="button" class="glass-circle" id="hlPrev" aria-label="Previous">‹</button>
-          <button type="button" class="glass-circle" id="hlNext" aria-label="Next">›</button>
+        <div class="rw-scrub-indicator" dir="ltr">
+          <span class="rw-scrub-label">SCROLL SCRUB</span>
+          <div class="rw-scrub-rail"><div class="rw-scrub-fill" id="rwScrubFill"></div></div>
+          <span class="rw-scrub-pct" id="rwScrubPct">00%</span>
         </div>
       </div>
 
-      <div class="hl-viewport">
-        <div class="hl-track" id="hlTrack">
-          <article class="hl-card" data-ambient="assets/videos/loop_diamond_370z_poster.jpg" data-lightbox-video="assets/videos/loop_diamond_370z.mp4" data-caption="Nissan 370Z “Diamond” — 21.3K Rolling Cinema">
+      <div class="reelwall-tracks">
+        <!-- Track 1: Glides smoothly to the right on scroll -->
+        <div class="reel-track" id="reelTrackA">
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_diamond_370z.mp4" data-caption="Nissan 370Z “Diamond” — 21.3K Rolling Cinema">
             <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_diamond_370z_poster.jpg">
               <source src="assets/videos/loop_diamond_370z.mp4" type="video/mp4" />
             </video>
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="تصوير حركي • 21.3K" data-en="Rolling Cinema • 21.3K">تصوير حركي • 21.3K</span>
-              <h3 dir="ltr">Nissan 370Z “Diamond”</h3>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● REEL • 21.3K</span>
+              <h4 dir="ltr">Nissan 370Z “Diamond”</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/photos/ferrari_488_baghdad.jpg" data-lightbox-img="assets/photos/ferrari_488_baghdad.jpg" data-caption="Ferrari 488 — Baghdad Showroom">
+          <article class="media-card" data-lightbox-img="assets/photos/ferrari_488_baghdad.jpg" data-caption="Ferrari 488 — Baghdad Showroom">
             <img src="assets/photos/ferrari_488_baghdad.jpg" alt="Ferrari 488 Baghdad" loading="lazy" />
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="تصوير معارض" data-en="Showroom">تصوير معارض</span>
-              <h3 dir="ltr">Ferrari 488 — Baghdad</h3>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">SHOWROOM</span>
+              <h4 dir="ltr">Ferrari 488 — Baghdad</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/videos/loop_gtr_r35_poster.jpg" data-lightbox-video="assets/videos/loop_gtr_r35.mp4" data-caption="Nissan GT-R R35 — Godzilla in Baghdad">
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_gtr_r35.mp4" data-caption="Nissan GT-R R35 — Godzilla in Baghdad">
             <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_gtr_r35_poster.jpg">
               <source src="assets/videos/loop_gtr_r35.mp4" type="video/mp4" />
             </video>
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="ريل سينمائي" data-en="Cinema Reel">ريل سينمائي</span>
-              <h3 dir="ltr">Nissan GT-R R35</h3>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● REEL • R35</span>
+              <h4 dir="ltr">GT-R R35 — Baghdad</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/videos/loop_rb_f1_poster.jpg" data-lightbox-video="assets/videos/loop_rb_f1.mp4" data-caption="Red Bull Formula 1 — Studio Light Tunnel">
-            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_rb_f1_poster.jpg">
-              <source src="assets/videos/loop_rb_f1.mp4" type="video/mp4" />
-            </video>
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="فورمولا 1 • استوديو" data-en="Formula 1 • Studio">فورمولا 1 • استوديو</span>
-              <h3 dir="ltr">Red Bull F1</h3>
+          <article class="media-card" data-lightbox-img="assets/photos/porsche_motion_blur.jpg" data-caption="Long-Exposure Light Trail — Editorial">
+            <img src="assets/photos/porsche_motion_blur.jpg" alt="Supercar Light Trail" loading="lazy" />
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">EDITORIAL</span>
+              <h4 dir="ltr">Velocity Light Trail</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/photos/porsche_motion_blur.jpg" data-lightbox-img="assets/photos/porsche_motion_blur.jpg" data-caption="Velocity Light Trail — Long Exposure">
-            <img src="assets/photos/porsche_motion_blur.jpg" alt="Velocity Light Trail" loading="lazy" />
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="فوتوغرافيا سريعة" data-en="Editorial Still">فوتوغرافيا سريعة</span>
-              <h3 dir="ltr">Velocity Light Trail</h3>
-            </div>
-          </article>
-
-          <article class="hl-card" data-ambient="assets/videos/loop_mustang_73_poster.jpg" data-lightbox-video="assets/videos/loop_mustang_73.mp4" data-caption="1973 Ford Mustang Mach 1">
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_mustang_73.mp4" data-caption="1973 Ford Mustang Mach 1 — Classic Cinema">
             <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_mustang_73_poster.jpg">
               <source src="assets/videos/loop_mustang_73.mp4" type="video/mp4" />
             </video>
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="كلاسيك 1973" data-en="Classic 1973">كلاسيك 1973</span>
-              <h3 dir="ltr">Ford Mustang Mach 1</h3>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● REEL • CLASSIC</span>
+              <h4 dir="ltr">1973 Mustang Mach 1</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/videos/loop_3d_raptor_poster.jpg" data-lightbox-video="assets/videos/loop_3d_raptor.mp4" data-caption="3D CGI Ford F-150 Raptor — Virtual Desert">
+          <article class="media-card" data-lightbox-img="assets/photos/bmw_arch_baghdad.jpg" data-caption="BMW Coupe — Modern Baghdad Architecture">
+            <img src="assets/photos/bmw_arch_baghdad.jpg" alt="BMW Baghdad Architecture" loading="lazy" />
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">ARCHITECTURE</span>
+              <h4 dir="ltr">BMW — Baghdad Arch</h4>
+            </div>
+          </article>
+        </div>
+
+        <!-- Track 2: Glides smoothly to the opposite direction on scroll -->
+        <div class="reel-track" id="reelTrackB">
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_rb_f1.mp4" data-caption="Red Bull Formula 1 — Studio Light Tunnel">
+            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_rb_f1_poster.jpg">
+              <source src="assets/videos/loop_rb_f1.mp4" type="video/mp4" />
+            </video>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● REEL • F1</span>
+              <h4 dir="ltr">Red Bull F1 — Studio</h4>
+            </div>
+          </article>
+
+          <article class="media-card" data-lightbox-img="assets/photos/toyota_gr86_night.jpg" data-caption="Toyota GR86 Iraq — Night Panning">
+            <img src="assets/photos/toyota_gr86_night.jpg" alt="Toyota GR86 Night" loading="lazy" />
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">NIGHT PAN</span>
+              <h4 dir="ltr">Toyota GR86 Iraq</h4>
+            </div>
+          </article>
+
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_nissan_350z.mp4" data-caption="Widebody Nissan 350Z — Night Cinema">
+            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_nissan_350z_poster.jpg">
+              <source src="assets/videos/loop_nissan_350z.mp4" type="video/mp4" />
+            </video>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● REEL • 5.4K</span>
+              <h4 dir="ltr">Widebody Nissan 350Z</h4>
+            </div>
+          </article>
+
+          <article class="media-card" data-lightbox-img="assets/photos/don_blue_smoke_drift.jpg" data-caption="Drift of Nations — High-Speed Blue Smoke">
+            <img src="assets/photos/don_blue_smoke_drift.jpg" alt="Drift of Nations Smoke" loading="lazy" />
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">MOTORSPORT</span>
+              <h4 dir="ltr">Drift of Nations</h4>
+            </div>
+          </article>
+
+          <article class="media-card media-video" data-lightbox-video="assets/videos/loop_3d_raptor.mp4" data-caption="3D CGI Ford F-150 Raptor — Virtual Desert">
             <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_3d_raptor_poster.jpg">
               <source src="assets/videos/loop_3d_raptor.mp4" type="video/mp4" />
             </video>
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="إنتاج 3D CGI" data-en="3D CGI Production">إنتاج 3D CGI</span>
-              <h3 dir="ltr">3D Ford F-150 Raptor</h3>
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">● 3D CGI</span>
+              <h4 dir="ltr">3D Ford F-150 Raptor</h4>
             </div>
           </article>
 
-          <article class="hl-card" data-ambient="assets/photos/bmw_arch_baghdad.jpg" data-lightbox-img="assets/photos/bmw_arch_baghdad.jpg" data-caption="BMW Coupe — Modern Baghdad Architecture">
-            <img src="assets/photos/bmw_arch_baghdad.jpg" alt="BMW Baghdad" loading="lazy" />
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="بغداد • معماري" data-en="Baghdad • Architectural">بغداد • معماري</span>
-              <h3 dir="ltr">BMW — Baghdad Arch</h3>
+          <article class="media-card" data-lightbox-img="assets/photos/porsche_yellow_macro.jpg" data-caption="Porsche 911 — Yellow Macro Detail">
+            <img src="assets/photos/porsche_yellow_macro.jpg" alt="Yellow Porsche Macro" loading="lazy" />
+            <div class="mc-overlay">
+              <span class="mc-badge" dir="ltr">MACRO 4K</span>
+              <h4 dir="ltr">Porsche 911 — Detail</h4>
             </div>
           </article>
-
-          <article class="hl-card" data-ambient="assets/photos/toyota_gr86_night.jpg" data-lightbox-img="assets/photos/toyota_gr86_night.jpg" data-caption="Toyota GR86 Iraq — Night Panning">
-            <img src="assets/photos/toyota_gr86_night.jpg" alt="Toyota GR86 Night" loading="lazy" />
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="لقطة ليلية" data-en="Night Panning">لقطة ليلية</span>
-              <h3 dir="ltr">Toyota GR86 Iraq</h3>
-            </div>
-          </article>
-
-          <article class="hl-card" data-ambient="assets/photos/don_blue_smoke_drift.jpg" data-lightbox-img="assets/photos/don_blue_smoke_drift.jpg" data-caption="Drift of Nations — Track Action">
-            <img src="assets/photos/don_blue_smoke_drift.jpg" alt="Drift of Nations" loading="lazy" />
-            <div class="hl-grad"></div>
-            <div class="hl-copy">
-              <span class="hl-cat" data-ar="بطولة درفت" data-en="Motorsport">بطولة درفت</span>
-              <h3 dir="ltr">Drift of Nations</h3>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="hl-pill-wrap">
-        <div class="hl-glass-capsule">
-          <div class="hl-capsule-rail"><div class="hl-capsule-fill" id="hlProgressFill"></div></div>
-          <span class="hl-capsule-hint" data-ar="اسحب أو مرّر الماوس لتغيير الأجواء" data-en="Scroll or hover to shift atmosphere">اسحب أو مرّر الماوس لتغيير الأجواء</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 03. IMMERSIVE FULL-BLEED VIDEO SERVICES (ENTIRE SECTION IS LIVE VIDEO!) ==================== -->
-  <section class="section services-immersive" id="services" data-bg="assets/videos/loop_gt3rs_showroom_poster.jpg">
-    <!-- Full-Bleed Reactive Live Video Behind the Entire Section! -->
-    <div class="svc-full-bg" id="svcFullBg">
-      <video id="serviceBgVideo" autoplay muted loop playsinline poster="assets/videos/loop_nissan_350z_poster.jpg">
-        <source src="assets/videos/loop_nissan_350z.mp4" type="video/mp4" />
-      </video>
-      <div class="svc-full-scrim"></div>
-    </div>
-
-    <div class="container svc-foreground">
-      <div class="center-head reveal">
-        <span class="glass-kicker" data-ar="خدمات MBA" data-en="MBA Production">خدمات MBA</span>
-        <h2 class="sec-title" data-ar="اختر تجربتك. وشوفها مباشرة." data-en="Choose your vision. Watch it come alive.">
-          اختر تجربتك. وشوفها مباشرة.
-        </h2>
-      </div>
-
-      <!-- Apple VisionOS Sliding Liquid-Glass Pill Tabs -->
-      <div class="apple-tabs-wrap reveal">
-        <div class="apple-tabs" id="serviceTabs" role="tablist">
-          <div class="tab-glider" id="tabGlider" aria-hidden="true"></div>
-          <button type="button" class="apple-tab active" role="tab" data-service="car" data-vid="assets/videos/loop_nissan_350z.mp4" data-poster="assets/videos/loop_nissan_350z_poster.jpg" data-title-ar="جلسة تصوير خاصة للسيارات" data-title-en="Private Car Session" data-desc-ar="Rolling Shots على الشارع، صوت إكزوز خام، وريلز 4K + صور معدّلة لسيارتك." data-desc-en="Highway rolling shots, raw exhaust audio, and a beat-synced 4K Reel with stills." data-ar="سيارة خاصة" data-en="Private Car">سيارة خاصة</button>
-          <button type="button" class="apple-tab" role="tab" data-service="drift" data-vid="assets/videos/loop_true_love.mp4" data-poster="assets/videos/loop_true_love_poster.jpg" data-title-ar="تصوير متسابقي الدرفت" data-title-en="Drift Driver Coverage" data-desc-ar="تغطية خاصة داخل الحلبة بـ 120fps تبرز الدخان والأداء بريلز جاهز للرعاة." data-desc-en="Dedicated 120fps slow-motion track coverage built for drivers and sponsors." data-ar="متسابق درفت" data-en="Drift Driver">متسابق درفت</button>
-          <button type="button" class="apple-tab" role="tab" data-service="event" data-vid="assets/videos/loop_tandem_flames.mp4" data-poster="assets/videos/loop_tandem_flames_poster.jpg" data-title-ar="تغطية الفعاليات والبطولات" data-title-en="Events &amp; Championships" data-desc-ar="Aftermovie سينمائي وتغطية فورية لبطولات الدرفت ومعارض السيارات." data-desc-en="Full cinema aftermovies and live media coverage for regional motorsport events." data-ar="فعاليات وبطولات" data-en="Events">فعاليات وبطولات</button>
-          <button type="button" class="apple-tab" role="tab" data-service="business" data-vid="assets/videos/loop_gt3rs_showroom.mp4" data-poster="assets/videos/loop_gt3rs_showroom_poster.jpg" data-title-ar="معارض السيارات ومراكز الـ PPF" data-title-en="Dealerships &amp; PPF Studios" data-desc-ar="عقود إنتاج شهرية للمعارض ومراكز التغليف والحماية ترفع المبيعات وصورة البراند." data-desc-en="Monthly content retainers for luxury dealerships and PPF studios to drive sales." data-ar="معارض و PPF" data-en="Showrooms &amp; PPF">معارض و PPF</button>
-          <button type="button" class="apple-tab" role="tab" data-service="cgi" data-vid="assets/videos/loop_3d_gt3rs.mp4" data-poster="assets/videos/loop_3d_gt3rs_poster.jpg" data-title-ar="إعلانات السيارات 3D CGI" data-title-en="3D CGI Commercials" data-desc-ar="مشاهد ثلاثية الأبعاد واقعية بالكامل وبيئات افتراضية مخصّصة لحملتك." data-desc-en="Photorealistic 3D CGI commercials and impossible virtual worlds built from scratch." data-ar="إعلانات 3D CGI" data-en="3D CGI">إعلانات 3D CGI</button>
-        </div>
-      </div>
-
-      <!-- Floating Liquid-Glass Cinema Window & Action Dock -->
-      <div class="svc-glass-window reveal" id="serviceStageCard">
-        <div class="svc-clear-lens" id="serviceVideoWrap">
-          <video id="serviceVideo" autoplay muted loop playsinline poster="assets/videos/loop_nissan_350z_poster.jpg">
-            <source src="assets/videos/loop_nissan_350z.mp4" type="video/mp4" />
-          </video>
-        </div>
-
-        <div class="svc-glass-bar">
-          <div class="stage-text">
-            <h3 id="stageTitle">جلسة تصوير خاصة للسيارات</h3>
-            <p id="stageDesc">Rolling Shots على الشارع، صوت إكزوز خام، وريلز 4K + صور معدّلة لسيارتك.</p>
-          </div>
-          <button type="button" class="pill-btn pill-red pill-md" id="stageBookBtn">
-            <span data-ar="احجز هذه الخدمة" data-en="Book This Service">احجز هذه الخدمة</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 04. AMBIENT-SYNC GLASS GALLERY (HOVERING ANY CAR TRANSFORMS THE WHOLE PAGE BACKDROP!) ==================== -->
-  <section class="section gallery-section" id="portfolio" data-bg="assets/photos/gtr_katana_taillight.jpg">
+  <!-- ==================== 03. INTERACTIVE LIVE-VIDEO SERVICES STAGE ==================== -->
+  <section class="section services-section" id="services">
     <div class="container">
-      <div class="split-head reveal">
+      <div class="sec-head">
         <div>
-          <span class="glass-kicker" data-ar="المعرض التفاعلي" data-en="Interactive Gallery">المعرض التفاعلي</span>
-          <h2 class="sec-title" data-ar="مرّر على أي سيارة، وتتفاعل الخلفية وياها." data-en="Hover any car. Feel the atmosphere shift.">
-            مرّر على أي سيارة، وتتفاعل الخلفية وياها.
-          </h2>
+          <span class="ed-tag" dir="ltr"><em>Services</em> — Select Your Shoot</span>
+          <h2 class="sec-h2" data-ar="اختر خدمتك." data-en="Pick Your Production.">اختر خدمتك.</h2>
+        </div>
+        <p class="sec-hint" data-ar="مرّر أو اضغط على أي خدمة لمعاينة الشغل الحي." data-en="Hover or scroll to preview live footage.">
+          مرّر أو اضغط على أي خدمة لمعاينة الشغل الحي.
+        </p>
+      </div>
+
+      <div class="services-stage">
+        <!-- Interactive Numbered List -->
+        <div class="service-list" id="serviceList">
+          <div class="svc-row active" data-service="car" data-vid="assets/videos/loop_nissan_350z.mp4" data-poster="assets/videos/loop_nissan_350z_poster.jpg" data-ratio="wide" data-tag-ar="Rolling Shots • صوت إكزوز • 4K Reels" data-tag-en="Rolling Shots • Raw Exhaust • 4K Reels" tabindex="0">
+            <span class="svc-num" dir="ltr">01</span>
+            <div class="svc-info">
+              <h3 data-ar="جلسة تصوير خاصة للسيارات" data-en="Private Car Session">جلسة تصوير خاصة للسيارات</h3>
+              <span class="svc-sub" data-ar="Rolling Shots • صوت إكزوز • 4K Reels" data-en="Rolling Shots • Raw Exhaust • 4K Reels">Rolling Shots • صوت إكزوز • 4K Reels</span>
+            </div>
+            <button type="button" class="svc-pick-btn" data-service="car" data-ar="احجز" data-en="Book">احجز</button>
+          </div>
+
+          <div class="svc-row" data-service="drift" data-vid="assets/videos/loop_true_love.mp4" data-poster="assets/videos/loop_true_love_poster.jpg" data-ratio="wide" data-tag-ar="تصوير بطيء 120fps • حلبات وتمارين" data-tag-en="120fps Slow-Mo • Track &amp; Sponsors" tabindex="0">
+            <span class="svc-num" dir="ltr">02</span>
+            <div class="svc-info">
+              <h3 data-ar="متسابقي الدرفت" data-en="Drift Driver Coverage">متسابقي الدرفت</h3>
+              <span class="svc-sub" data-ar="تصوير بطيء 120fps • حلبات وتمارين" data-en="120fps Slow-Mo • Track &amp; Sponsors">تصوير بطيء 120fps • حلبات وتمارين</span>
+            </div>
+            <button type="button" class="svc-pick-btn" data-service="drift" data-ar="احجز" data-en="Book">احجز</button>
+          </div>
+
+          <div class="svc-row" data-service="event" data-vid="assets/videos/loop_tandem_flames.mp4" data-poster="assets/videos/loop_tandem_flames_poster.jpg" data-ratio="wide" data-tag-ar="Aftermovie سينمائي • تغطية فورية" data-tag-en="Cinema Aftermovie • Live Event Coverage" tabindex="0">
+            <span class="svc-num" dir="ltr">03</span>
+            <div class="svc-info">
+              <h3 data-ar="تغطية الفعاليات والبطولات" data-en="Events &amp; Championships">تغطية الفعاليات والبطولات</h3>
+              <span class="svc-sub" data-ar="Aftermovie سينمائي • تغطية فورية" data-en="Cinema Aftermovie • Live Event Coverage">Aftermovie سينمائي • تغطية فورية</span>
+            </div>
+            <button type="button" class="svc-pick-btn" data-service="event" data-ar="احجز" data-en="Book">احجز</button>
+          </div>
+
+          <div class="svc-row svc-row-hot" data-service="business" data-vid="assets/videos/loop_gt3rs_showroom.mp4" data-poster="assets/videos/loop_gt3rs_showroom_poster.jpg" data-ratio="wide" data-tag-ar="عقود شهرية للمعارض ومراكز الحماية" data-tag-en="Monthly Retainers for Showrooms &amp; PPF" tabindex="0">
+            <span class="svc-num" dir="ltr">04</span>
+            <div class="svc-info">
+              <div class="svc-title-wrap">
+                <h3 data-ar="معارض السيارات ومراكز الـ PPF" data-en="Dealerships &amp; PPF Studios">معارض السيارات ومراكز الـ PPF</h3>
+                <span class="hot-tag" data-ar="للشركات" data-en="B2B">للشركات</span>
+              </div>
+              <span class="svc-sub" data-ar="عقود شهرية للمعارض ومراكز الحماية" data-en="Monthly Retainers for Showrooms &amp; PPF">عقود شهرية للمعارض ومراكز الحماية</span>
+            </div>
+            <button type="button" class="svc-pick-btn" data-service="business" data-ar="احجز" data-en="Book">احجز</button>
+          </div>
+
+          <div class="svc-row" data-service="cgi" data-vid="assets/videos/loop_3d_gt3rs.mp4" data-poster="assets/videos/loop_3d_gt3rs_poster.jpg" data-ratio="tall" data-tag-ar="مشاهد 3D وإعلانات افتراضية مخصّصة" data-tag-en="Custom Photorealistic 3D CGI Ads" tabindex="0">
+            <span class="svc-num" dir="ltr">05</span>
+            <div class="svc-info">
+              <h3 data-ar="إعلانات السيارات 3D CGI" data-en="3D CGI Commercials">إعلانات السيارات 3D CGI</h3>
+              <span class="svc-sub" data-ar="مشاهد 3D وإعلانات افتراضية مخصّصة" data-en="Custom Photorealistic 3D CGI Ads">مشاهد 3D وإعلانات افتراضية مخصّصة</span>
+            </div>
+            <button type="button" class="svc-pick-btn" data-service="cgi" data-ar="احجز" data-en="Book">احجز</button>
+          </div>
         </div>
 
-        <div class="filter-pills" id="portfolioFilters">
-          <button type="button" class="fpill active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
-          <button type="button" class="fpill" data-filter="video" data-ar="فيديو" data-en="Motion">فيديو</button>
-          <button type="button" class="fpill" data-filter="supercars" data-ar="معارض وسوبركارز" data-en="Showrooms">معارض وسوبركارز</button>
-          <button type="button" class="fpill" data-filter="drift" data-ar="درفت وحلبات" data-en="Drift">درفت وحلبات</button>
-          <button type="button" class="fpill" data-filter="cgi" data-ar="3D وتصاميم" data-en="3D &amp; Art">3D وتصاميم</button>
+        <!-- Sticky Live Cinema Monitor -->
+        <div class="service-monitor-wrap">
+          <div class="service-monitor" id="serviceMonitor">
+            <div class="monitor-top" dir="ltr">
+              <span class="mon-live"><i class="rec-dot"></i> LIVE REEL</span>
+              <span class="mon-code" id="monitorCode">01 / 05</span>
+            </div>
+            <div class="monitor-screen">
+              <video id="serviceVideo" autoplay muted loop playsinline poster="assets/videos/loop_nissan_350z_poster.jpg">
+                <source src="assets/videos/loop_nissan_350z.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="monitor-foot">
+              <span id="monitorTag">Rolling Shots • صوت إكزوز • 4K Reels</span>
+              <button type="button" class="btn btn-red btn-sm" id="monitorBookBtn">
+                <span data-ar="احجز هذه الخدمة" data-en="Book This">احجز هذه الخدمة</span>
+                <span class="dir-arrow">←</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. SCROLL-PARALLAX ARCHIVE (ZERO REPEATED CARS!) ==================== -->
+  <section class="section archive-section" id="portfolio">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="ed-tag" dir="ltr"><em>Archive</em> — 12 Distinct Shoots</span>
+          <h2 class="sec-h2" data-ar="الأرشيف." data-en="The Archive.">الأرشيف.</h2>
+        </div>
+
+        <div class="filter-tabs" id="portfolioFilters">
+          <button type="button" class="ftab active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+          <button type="button" class="ftab" data-filter="video" data-ar="فيديو" data-en="Motion">فيديو</button>
+          <button type="button" class="ftab" data-filter="supercars" data-ar="معارض وسوبركارز" data-en="Supercars">معارض وسوبركارز</button>
+          <button type="button" class="ftab" data-filter="drift" data-ar="درفت وحلبات" data-en="Drift">درفت وحلبات</button>
+          <button type="button" class="ftab" data-filter="cgi" data-ar="3D وتصاميم" data-en="3D &amp; Art">3D وتصاميم</button>
         </div>
       </div>
 
-      <div class="bento-grid" id="archiveGrid">
-        <!-- 1. Iraqi Fire (Video) -->
-        <figure class="bento-card bento-tall reveal" data-cats="drift video" data-ambient="assets/videos/loop_iraqi_fire_poster.jpg" data-lightbox-video="assets/videos/loop_iraqi_fire.mp4" data-caption="Iraqi Fire — 36.1K Views Drift Cinema">
-          <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_iraqi_fire_poster.jpg">
-            <source src="assets/videos/loop_iraqi_fire.mp4" type="video/mp4" />
-          </video>
-          <figcaption>
-            <span class="b-tag" dir="ltr">Motion • 36.1K</span>
-            <h4 dir="ltr">Iraqi Fire</h4>
-          </figcaption>
-        </figure>
+      <!-- 3-Column Scroll-Linked Parallax Grid -->
+      <div class="archive-grid" id="archiveGrid">
+        <!-- Column 1 (Glides softly upward on scroll) -->
+        <div class="archive-col" data-parallax="-26">
+          <figure class="arch-tile arch-tall" data-cats="drift video" data-lightbox-video="assets/videos/loop_iraqi_fire.mp4" data-caption="Iraqi Fire — 36.1K Views Drift Cinema">
+            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_iraqi_fire_poster.jpg">
+              <source src="assets/videos/loop_iraqi_fire.mp4" type="video/mp4" />
+            </video>
+            <figcaption>
+              <span dir="ltr">● REEL • 36.1K</span>
+              <h4 dir="ltr">Iraqi Fire</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 2. BMW M4 GT3 EVO (3D CGI Video) -->
-        <figure class="bento-card bento-tall reveal" data-cats="cgi video" data-ambient="assets/videos/loop_m4_gt3_poster.jpg" data-lightbox-video="assets/videos/loop_m4_gt3.mp4" data-caption="BMW M4 GT3 EVO — 3D CGI Cinema">
-          <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_m4_gt3_poster.jpg">
-            <source src="assets/videos/loop_m4_gt3.mp4" type="video/mp4" />
-          </video>
-          <figcaption>
-            <span class="b-tag" dir="ltr">3D CGI • Motion</span>
-            <h4 dir="ltr">BMW M4 GT3 EVO</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="supercars" data-lightbox-img="assets/photos/gtr_katana_taillight.jpg" data-caption="Nissan GT-R R35 — Katana Editorial">
+            <img src="assets/photos/gtr_katana_taillight.jpg" alt="GT-R Katana Editorial" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">EDITORIAL</span>
+              <h4 dir="ltr">GT-R R35 × Katana</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 3. 3D Porsche GT3 RS (Video) -->
-        <figure class="bento-card bento-tall reveal" data-cats="cgi video" data-ambient="assets/videos/loop_3d_gt3rs_poster.jpg" data-lightbox-video="assets/videos/loop_3d_gt3rs.mp4" data-caption="3D CGI Porsche 911 GT3 RS — by @alo_o80">
-          <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_3d_gt3rs_poster.jpg">
-            <source src="assets/videos/loop_3d_gt3rs.mp4" type="video/mp4" />
-          </video>
-          <figcaption>
-            <span class="b-tag" dir="ltr">3D CGI • @alo_o80</span>
-            <h4 dir="ltr">3D Porsche GT3 RS</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="supercars" data-lightbox-img="assets/photos/ramadi_recaro_rim.jpg" data-caption="Ramadi Auto Show — Wheel &amp; Recaro">
+            <img src="assets/photos/ramadi_recaro_rim.jpg" alt="Ramadi Auto Show Rim" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">AUTO SHOW</span>
+              <h4 dir="ltr">Ramadi Show Detail</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 4. GT-R R35 Katana -->
-        <figure class="bento-card reveal" data-cats="supercars" data-ambient="assets/photos/gtr_katana_taillight.jpg" data-lightbox-img="assets/photos/gtr_katana_taillight.jpg" data-caption="Nissan GT-R R35 — Katana Editorial">
-          <img src="assets/photos/gtr_katana_taillight.jpg" alt="GT-R Katana Editorial" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Editorial</span>
-            <h4 dir="ltr">GT-R R35 × Katana</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="cgi" data-lightbox-img="assets/photos/anoba_editorial.jpg" data-caption="MBA Brutalist Typography Editorial">
+            <img src="assets/photos/anoba_editorial.jpg" alt="MBA Editorial Poster" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">ART DIRECTION</span>
+              <h4 dir="ltr">Brutalist Edition</h4>
+            </figcaption>
+          </figure>
+        </div>
 
-        <!-- 5. Red Porsche 911 GT3 (Appears ONCE only!) -->
-        <figure class="bento-card reveal" data-cats="supercars" data-ambient="assets/photos/gt3_red_overhead.jpg" data-lightbox-img="assets/photos/gt3_red_overhead.jpg" data-caption="Porsche 911 GT3 — Baghdad Showroom (37.5K)">
-          <img src="assets/photos/gt3_red_overhead.jpg" alt="Porsche 911 GT3 Baghdad" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">37.5K • Baghdad</span>
-            <h4 dir="ltr">Porsche 911 GT3</h4>
-          </figcaption>
-        </figure>
+        <!-- Column 2 (Glides softly downward on scroll for living depth!) -->
+        <div class="archive-col" data-parallax="26">
+          <figure class="arch-tile arch-tall" data-cats="cgi video" data-lightbox-video="assets/videos/loop_m4_gt3.mp4" data-caption="BMW M4 GT3 EVO — 3D CGI Cinema">
+            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_m4_gt3_poster.jpg">
+              <source src="assets/videos/loop_m4_gt3.mp4" type="video/mp4" />
+            </video>
+            <figcaption>
+              <span dir="ltr">● 3D CGI • M4 GT3</span>
+              <h4 dir="ltr">BMW M4 GT3 EVO</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 6. GT3 RS Carbon Wing -->
-        <figure class="bento-card reveal" data-cats="supercars" data-ambient="assets/photos/green_gt3rs_showroom.jpg" data-lightbox-img="assets/photos/green_gt3rs_showroom.jpg" data-caption="Porsche GT3 RS Carbon — Showroom">
-          <img src="assets/photos/green_gt3rs_showroom.jpg" alt="GT3 RS Carbon Showroom" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Showroom</span>
-            <h4 dir="ltr">GT3 RS Carbon Wing</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="supercars" data-lightbox-img="assets/photos/gt3_red_overhead.jpg" data-caption="Porsche 911 GT3 — Baghdad Showroom (37.5K)">
+            <img src="assets/photos/gt3_red_overhead.jpg" alt="Porsche 911 GT3 Baghdad" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">37.5K • BAGHDAD</span>
+              <h4 dir="ltr">Porsche 911 GT3</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 7. Ramadi Auto Show -->
-        <figure class="bento-card reveal" data-cats="supercars" data-ambient="assets/photos/ramadi_recaro_rim.jpg" data-lightbox-img="assets/photos/ramadi_recaro_rim.jpg" data-caption="Ramadi Auto Show — Wheel &amp; Recaro">
-          <img src="assets/photos/ramadi_recaro_rim.jpg" alt="Ramadi Auto Show Rim" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Auto Show</span>
-            <h4 dir="ltr">Ramadi Show Detail</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="drift" data-lightbox-img="assets/photos/don_paddock_golden.jpg" data-caption="Drift of Nations — Pitlane Golden Hour">
+            <img src="assets/photos/don_paddock_golden.jpg" alt="Drift of Nations Paddock" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">CHAMPIONSHIP</span>
+              <h4 dir="ltr">Pitlane Golden Hour</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 8. Pitlane Golden Hour -->
-        <figure class="bento-card reveal" data-cats="drift" data-ambient="assets/photos/don_paddock_golden.jpg" data-lightbox-img="assets/photos/don_paddock_golden.jpg" data-caption="Drift of Nations — Pitlane Golden Hour">
-          <img src="assets/photos/don_paddock_golden.jpg" alt="Drift of Nations Paddock" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Championship</span>
-            <h4 dir="ltr">Pitlane Golden Hour</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile arch-land" data-cats="drift" data-lightbox-img="assets/photos/bmw_bw_burnout.jpg" data-caption="Monochrome BMW Drift Burnout — 7.9K">
+            <img src="assets/photos/bmw_bw_burnout.jpg" alt="BMW Monochrome Burnout" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">MONOCHROME • 7.9K</span>
+              <h4 dir="ltr">Smoke &amp; Steel</h4>
+            </figcaption>
+          </figure>
+        </div>
 
-        <!-- 9. Crest & Chrono -->
-        <figure class="bento-card reveal" data-cats="supercars" data-ambient="assets/photos/porsche_watch_key.jpg" data-lightbox-img="assets/photos/porsche_watch_key.jpg" data-caption="Luxury Key &amp; Timepiece — Macro">
-          <img src="assets/photos/porsche_watch_key.jpg" alt="Luxury Watch and Key" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Luxury Detail</span>
-            <h4 dir="ltr">Crest &amp; Chrono</h4>
-          </figcaption>
-        </figure>
+        <!-- Column 3 (Glides softly upward on scroll) -->
+        <div class="archive-col" data-parallax="-20">
+          <figure class="arch-tile arch-tall" data-cats="cgi video" data-lightbox-video="assets/videos/loop_3d_gt3rs.mp4" data-caption="3D CGI Porsche 911 GT3 RS — by @alo_o80">
+            <video class="auto-vid" muted loop playsinline preload="metadata" poster="assets/videos/loop_3d_gt3rs_poster.jpg">
+              <source src="assets/videos/loop_3d_gt3rs.mp4" type="video/mp4" />
+            </video>
+            <figcaption>
+              <span dir="ltr">● 3D CGI • @ALO_O80</span>
+              <h4 dir="ltr">3D Porsche GT3 RS</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 10. Editorial Poster -->
-        <figure class="bento-card reveal" data-cats="cgi" data-ambient="assets/photos/anoba_editorial.jpg" data-lightbox-img="assets/photos/anoba_editorial.jpg" data-caption="MBA Art Direction Poster">
-          <img src="assets/photos/anoba_editorial.jpg" alt="MBA Art Direction" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Art Direction</span>
-            <h4 dir="ltr">Editorial Poster</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="supercars" data-lightbox-img="assets/photos/green_gt3rs_showroom.jpg" data-caption="Porsche GT3 RS Carbon — Showroom">
+            <img src="assets/photos/green_gt3rs_showroom.jpg" alt="GT3 RS Carbon Showroom" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">SHOWROOM</span>
+              <h4 dir="ltr">GT3 RS Carbon Wing</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 11. Monochrome BMW Burnout -->
-        <figure class="bento-card reveal" data-cats="drift" data-ambient="assets/photos/bmw_bw_burnout.jpg" data-lightbox-img="assets/photos/bmw_bw_burnout.jpg" data-caption="Monochrome BMW Drift Burnout — 7.9K">
-          <img src="assets/photos/bmw_bw_burnout.jpg" alt="BMW Monochrome Burnout" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Monochrome • 7.9K</span>
-            <h4 dir="ltr">Smoke &amp; Steel</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="supercars" data-lightbox-img="assets/photos/porsche_watch_key.jpg" data-caption="Luxury Key &amp; Timepiece — Macro">
+            <img src="assets/photos/porsche_watch_key.jpg" alt="Luxury Watch and Key" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">LUXURY DETAIL</span>
+              <h4 dir="ltr">Crest &amp; Chrono</h4>
+            </figcaption>
+          </figure>
 
-        <!-- 12. 370Z Pro Drift -->
-        <figure class="bento-card reveal" data-cats="drift" data-ambient="assets/photos/pro_drift_370z_fog.jpg" data-lightbox-img="assets/photos/pro_drift_370z_fog.jpg" data-caption="Nissan 370Z Pro Drift — Smoke Run">
-          <img src="assets/photos/pro_drift_370z_fog.jpg" alt="370Z Pro Drift" loading="lazy" />
-          <figcaption>
-            <span class="b-tag" dir="ltr">Pro Drift</span>
-            <h4 dir="ltr">370Z Track Smoke</h4>
-          </figcaption>
-        </figure>
+          <figure class="arch-tile" data-cats="drift" data-lightbox-img="assets/photos/pro_drift_370z_fog.jpg" data-caption="Nissan 370Z Pro Drift — Smoke Run">
+            <img src="assets/photos/pro_drift_370z_fog.jpg" alt="370Z Pro Drift" loading="lazy" />
+            <figcaption>
+              <span dir="ltr">PRO DRIFT</span>
+              <h4 dir="ltr">370Z Track Smoke</h4>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
-      <div class="gallery-more reveal">
-        <a href="https://www.instagram.com/mba.iiq" target="_blank" rel="noopener" class="pill-btn pill-glass pill-lg">
-          <span data-ar="شاهد جميع الأعمال على <bdi dir=&quot;ltr&quot;>@mba.iiq</bdi>" data-en="Explore all reels on @mba.iiq">شاهد جميع الأعمال على <bdi dir="ltr">@mba.iiq</bdi></span>
+      <div class="archive-cta">
+        <a href="https://www.instagram.com/mba.iiq" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+          <span data-ar="المزيد على <bdi dir=&quot;ltr&quot;>@mba.iiq</bdi>" data-en="More on @mba.iiq">المزيد على <bdi dir="ltr">@mba.iiq</bdi></span>
           <span dir="ltr">↗</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 05. LIQUID-GLASS 10-SECOND BOOKING OVER 3D MBA STUDIO WALL ==================== -->
-  <section class="section booking-section" id="booking" data-bg="assets/studio-wall-3d.jpg">
+  <!-- ==================== 05. REFINED 10-SECOND WHATSAPP BOOKING COCKPIT ==================== -->
+  <section class="section booking-section" id="booking">
     <div class="container">
-      <div class="split-head reveal">
+      <div class="booking-header">
         <div>
-          <span class="glass-kicker" data-ar="الحجز الفوري" data-en="Instant Booking">الحجز الفوري</span>
-          <h2 class="sec-title" data-ar="احجز جلستك خلال 10 ثواني." data-en="Book your shoot in 10 seconds.">
-            احجز جلستك خلال 10 ثواني.
+          <span class="ed-tag" dir="ltr"><em>Instant Booking</em> — 10 Seconds</span>
+          <h2 class="sec-h2" data-ar="احجز جلستك بـ <span>10 ثواني.</span>" data-en="Book in <span>10 Seconds.</span>">
+            احجز جلستك بـ <span>10 ثواني.</span>
           </h2>
         </div>
 
-        <div class="step-dots" id="stepRail">
-          <span class="sdot active" id="step1" data-ar="1. الخدمة" data-en="1. Service">1. الخدمة</span>
-          <span class="sdot" id="step2" data-ar="2. التفاصيل" data-en="2. Details">2. التفاصيل</span>
-          <span class="sdot" id="step3" data-ar="3. واتساب" data-en="3. WhatsApp">3. واتساب</span>
+        <!-- Clean 3-Step Live Progress Indicator -->
+        <div class="step-rail" id="stepRail">
+          <div class="step-pill done" id="step1"><span dir="ltr">01</span> <em data-ar="الخدمة" data-en="Service">الخدمة</em></div>
+          <div class="step-sep"></div>
+          <div class="step-pill" id="step2"><span dir="ltr">02</span> <em data-ar="التفاصيل" data-en="Details">التفاصيل</em></div>
+          <div class="step-sep"></div>
+          <div class="step-pill" id="step3"><span dir="ltr">03</span> <em data-ar="واتساب" data-en="WhatsApp">واتساب</em></div>
         </div>
       </div>
 
-      <div class="configurator-grid reveal">
-        <form class="liquid-panel config-card" id="bookingForm" novalidate>
-          <div class="cfg-group">
-            <label class="cfg-label" data-ar="اختر الخدمة." data-en="Choose your service.">اختر الخدمة.</label>
-            <div class="cfg-options" id="serviceChips">
-              <button type="button" class="cfg-opt active" data-val="car">
-                <strong data-ar="جلسة سيارة خاصة" data-en="Private Car">جلسة سيارة خاصة</strong>
-                <small data-ar="Rolling • 4K Reels" data-en="Rolling • 4K Reels">Rolling • 4K Reels</small>
+      <div class="booking-cockpit">
+        <!-- Form Deck -->
+        <form class="cockpit-form" id="bookingForm" novalidate>
+          <div class="ck-block">
+            <label class="ck-label" data-ar="01 — اختر الخدمة" data-en="01 — Select Service">01 — اختر الخدمة</label>
+            <div class="svc-seg-grid" id="serviceChips">
+              <button type="button" class="seg-btn active" data-val="car">
+                <span class="seg-idx" dir="ltr">01</span>
+                <span data-ar="جلسة سيارة خاصة" data-en="Private Car">جلسة سيارة خاصة</span>
               </button>
-              <button type="button" class="cfg-opt" data-val="drift">
-                <strong data-ar="متسابق درفت" data-en="Drift Driver">متسابق درفت</strong>
-                <small data-ar="حلبة • 120fps" data-en="Track • 120fps">حلبة • 120fps</small>
+              <button type="button" class="seg-btn" data-val="drift">
+                <span class="seg-idx" dir="ltr">02</span>
+                <span data-ar="متسابق درفت" data-en="Drift Driver">متسابق درفت</span>
               </button>
-              <button type="button" class="cfg-opt" data-val="event">
-                <strong data-ar="تغطية فعالية" data-en="Motorsport Event">تغطية فعالية</strong>
-                <small data-ar="Aftermovie • ستوريات" data-en="Aftermovie • Live">Aftermovie • ستوريات</small>
+              <button type="button" class="seg-btn" data-val="event">
+                <span class="seg-idx" dir="ltr">03</span>
+                <span data-ar="تغطية فعالية" data-en="Event">تغطية فعالية</span>
               </button>
-              <button type="button" class="cfg-opt" data-val="business">
-                <strong data-ar="معرض / مركز PPF" data-en="Dealership / PPF">معرض / مركز PPF</strong>
-                <small data-ar="باقة شهرية للشركات" data-en="Monthly B2B">باقة شهرية للشركات</small>
+              <button type="button" class="seg-btn" data-val="business">
+                <span class="seg-idx" dir="ltr">04</span>
+                <span data-ar="معرض / PPF" data-en="Dealership / PPF">معرض / PPF</span>
               </button>
-              <button type="button" class="cfg-opt" data-val="cgi">
-                <strong data-ar="إعلان 3D CGI" data-en="3D CGI Ad">إعلان 3D CGI</strong>
-                <small data-ar="إنتاج ثلاثي الأبعاد" data-en="Virtual Production">إنتاج ثلاثي الأبعاد</small>
+              <button type="button" class="seg-btn" data-val="cgi">
+                <span class="seg-idx" dir="ltr">05</span>
+                <span data-ar="إعلان 3D CGI" data-en="3D CGI">إعلان 3D CGI</span>
               </button>
             </div>
           </div>
 
-          <div class="cfg-group">
-            <label class="cfg-label" data-ar="المدينة." data-en="Location.">المدينة.</label>
-            <div class="city-pills" id="cityChips">
-              <button type="button" class="cpill active" data-city="بغداد" data-city-en="Baghdad" data-ar="بغداد" data-en="Baghdad">بغداد</button>
-              <button type="button" class="cpill" data-city="أربيل" data-city-en="Erbil" data-ar="أربيل" data-en="Erbil">أربيل</button>
-              <button type="button" class="cpill" data-city="البصرة" data-city-en="Basra" data-ar="البصرة" data-en="Basra">البصرة</button>
-              <button type="button" class="cpill" data-city="دبي / الخليج" data-city-en="Dubai / GCC" data-ar="دبي / الخليج" data-en="Dubai / GCC">دبي / الخليج</button>
-              <button type="button" class="cpill" data-city="أخرى" data-city-en="Other" data-ar="أخرى" data-en="Other">أخرى</button>
+          <div class="ck-block">
+            <label class="ck-label" data-ar="02 — المدينة" data-en="02 — Location">02 — المدينة</label>
+            <div class="city-row" id="cityChips">
+              <button type="button" class="city-btn active" data-city="بغداد" data-city-en="Baghdad" data-ar="بغداد" data-en="Baghdad">بغداد</button>
+              <button type="button" class="city-btn" data-city="أربيل" data-city-en="Erbil" data-ar="أربيل" data-en="Erbil">أربيل</button>
+              <button type="button" class="city-btn" data-city="البصرة" data-city-en="Basra" data-ar="البصرة" data-en="Basra">البصرة</button>
+              <button type="button" class="city-btn" data-city="دبي / الخليج" data-city-en="Dubai / GCC" data-ar="دبي / الخليج" data-en="Dubai / GCC">دبي / الخليج</button>
+              <button type="button" class="city-btn" data-city="أخرى" data-city-en="Other" data-ar="أخرى" data-en="Other">أخرى</button>
             </div>
           </div>
 
-          <div class="cfg-group cfg-row-2">
+          <div class="ck-block ck-inputs-2">
             <div>
-              <label for="clientName" class="cfg-label" data-ar="الاسم أو المعرض." data-en="Name or showroom.">الاسم أو المعرض.</label>
-              <input id="clientName" type="text" class="cfg-input" placeholder="مثال: أحمد / معرض بغداد" data-ph-ar="مثال: أحمد / معرض بغداد" data-ph-en="e.g. Ahmed / Baghdad Motors" />
+              <label for="clientName" class="ck-label" data-ar="03 — الاسم أو المعرض" data-en="03 — Name / Showroom">03 — الاسم أو المعرض</label>
+              <input id="clientName" type="text" class="ck-input" placeholder="مثال: أحمد / معرض بغداد" data-ph-ar="مثال: أحمد / معرض بغداد" data-ph-en="e.g. Ahmed / Baghdad Motors" />
             </div>
             <div>
-              <label for="carModel" class="cfg-label" data-ar="السيارة أو المشروع." data-en="Vehicle or project.">السيارة أو المشروع.</label>
-              <input id="carModel" type="text" class="cfg-input" placeholder="مثال: Porsche GT3 / باقة شهرية" data-ph-ar="مثال: Porsche GT3 / باقة شهرية" data-ph-en="e.g. Porsche GT3 / Monthly" />
+              <label for="carModel" class="ck-label" data-ar="04 — السيارة أو المشروع" data-en="04 — Car / Project">04 — السيارة أو المشروع</label>
+              <input id="carModel" type="text" class="ck-input" placeholder="مثال: GT-R R35 / باقة شهرية" data-ph-ar="مثال: GT-R R35 / باقة شهرية" data-ph-en="e.g. GT-R R35 / Monthly Retainer" />
             </div>
           </div>
 
-          <div class="cfg-group">
-            <label for="bookingNotes" class="cfg-label" data-ar="ملاحظة أو موعد (اختياري)." data-en="Date or notes (optional).">ملاحظة أو موعد (اختياري).</label>
-            <input id="bookingNotes" type="text" class="cfg-input" placeholder="مثال: تصوير ليلي نهاية الأسبوع" data-ph-ar="مثال: تصوير ليلي نهاية الأسبوع" data-ph-en="e.g. Night shoot this weekend" />
+          <div class="ck-block">
+            <label for="bookingNotes" class="ck-label" data-ar="05 — ملاحظة أو موعد (اختياري)" data-en="05 — Preferred Date / Notes (Optional)">05 — ملاحظة أو موعد (اختياري)</label>
+            <input id="bookingNotes" type="text" class="ck-input" placeholder="مثال: تصوير ليلي نهاية الأسبوع" data-ph-ar="مثال: تصوير ليلي نهاية الأسبوع" data-ph-en="e.g. Night shoot this weekend" />
           </div>
         </form>
 
-        <aside class="liquid-panel wa-ios-card">
-          <div class="wa-ios-head">
-            <div class="wa-ios-user">
-              <img src="assets/mba-monogram-red.png" alt="MBA" class="wa-ios-avatar" />
+        <!-- Realistic Dark WhatsApp Live Preview & Launch Deck -->
+        <aside class="wa-preview-panel">
+          <div class="wa-top">
+            <div class="wa-profile">
+              <img src="assets/mba-monogram-red.png" alt="MBA" class="wa-avatar" />
               <div>
                 <strong>MBA Official</strong>
-                <span class="wa-ios-status" data-ar="متصل • رد سريع" data-en="Online • Fast Reply">متصل • رد سريع</span>
+                <span class="wa-online" data-ar="متصل • رد سريع" data-en="Online • Fast Reply">متصل • رد سريع</span>
               </div>
             </div>
-            <span class="wa-ios-num" dir="ltr">+964 771 804 6415</span>
+            <span class="wa-num" dir="ltr">+964 771 804 6415</span>
           </div>
 
-          <div class="wa-ios-body">
-            <div class="wa-ios-bubble">
-              <pre id="waPreview" class="wa-ios-text"></pre>
-              <div class="wa-ios-meta" dir="ltr">
+          <div class="wa-chat-canvas">
+            <div class="wa-bubble">
+              <pre id="waPreview" class="wa-text"></pre>
+              <div class="wa-meta" dir="ltr">
                 <span id="waTime">NOW</span>
-                <span class="wa-ios-ticks">✓✓</span>
+                <span class="wa-ticks">✓✓</span>
               </div>
             </div>
           </div>
 
-          <div class="wa-ios-foot">
-            <button type="button" id="sendWaBtn" class="pill-btn pill-red pill-xl pill-block">
+          <div class="wa-foot">
+            <button type="button" id="sendWaBtn" class="btn btn-red btn-xl btn-block">
               <span data-ar="إرسال طلب الحجز عبر واتساب" data-en="Send Booking on WhatsApp">إرسال طلب الحجز عبر واتساب</span>
+              <span dir="ltr">↗</span>
             </button>
           </div>
         </aside>
       </div>
 
-      <div class="contact-dock reveal">
-        <a href="tel:+9647718046415" class="dock-item">
+      <!-- Compact Direct Channels Strip -->
+      <div class="direct-strip">
+        <a href="tel:+9647718046415" class="ds-item">
           <span data-ar="اتصال مباشر" data-en="Phone">اتصال مباشر</span>
           <strong dir="ltr">+964 771 804 6415</strong>
         </a>
-        <a href="https://t.me/o3rrn" target="_blank" rel="noopener" class="dock-item">
+        <a href="https://t.me/o3rrn" target="_blank" rel="noopener" class="ds-item">
           <span data-ar="تلغرام" data-en="Telegram">تلغرام</span>
           <strong dir="ltr">@o3rrn</strong>
         </a>
-        <a href="https://www.instagram.com/mba.iiq" target="_blank" rel="noopener" class="dock-item">
+        <a href="https://www.instagram.com/mba.iiq" target="_blank" rel="noopener" class="ds-item">
           <span data-ar="إنستاغرام" data-en="Instagram">إنستاغرام</span>
           <strong dir="ltr">@mba.iiq</strong>
         </a>
-        <a href="mailto:mba.viiew@gmail.com" class="dock-item">
-          <span data-ar="البريد" data-en="Email">البريد</span>
+        <a href="mailto:mba.viiew@gmail.com" class="ds-item">
+          <span data-ar="إيميل" data-en="Email">إيميل</span>
           <strong dir="ltr">mba.viiew@gmail.com</strong>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 06. LIVING ATMOSPHERE 3D TEAM (HOVER REVEALS PORTRAITS & SHIFTS BACKDROP!) ==================== -->
-  <section class="section team-section" id="team" data-bg="assets/photos/don_paddock_golden.jpg">
+  <!-- ==================== 06. 3D MAGNETIC INTERACTIVE CREW ==================== -->
+  <section class="section team-section" id="team">
     <div class="container">
-      <div class="split-head reveal">
+      <div class="sec-head">
         <div>
-          <span class="glass-kicker" data-ar="فريقنا" data-en="The Team">فريقنا</span>
-          <h2 class="sec-title" data-ar="العقول خلف العدسة." data-en="The minds behind the lens.">العقول خلف العدسة.</h2>
+          <span class="ed-tag" dir="ltr"><em>The Crew</em> — Behind The Lens</span>
+          <h2 class="sec-h2" data-ar="فريق <span>MBA.</span>" data-en="The <span>MBA</span> Crew.">
+            فريق <span>MBA.</span>
+          </h2>
         </div>
-        <p class="sec-note" data-ar="مرّر الماوس على كل عضو للتعرّف عليه." data-en="Hover each card to meet the team.">
+        <p class="sec-hint" data-ar="مرّر الماوس على كل عضو للتعرّف عليه." data-en="Hover each card to meet the crew.">
           مرّر الماوس على كل عضو للتعرّف عليه.
         </p>
       </div>
 
       <div class="crew-grid">
-        <!-- Mohamed — CEO -->
-        <a href="https://www.instagram.com/o3rrn/" target="_blank" rel="noopener" class="crew-card tilt-card reveal" data-ambient="assets/photos/crew_mohamed.jpg">
+        <!-- Mohamed — CEO / Director (Resting: Drift Cinema Video | Hover: B&W Director Portrait) -->
+        <a href="https://www.instagram.com/o3rrn/" target="_blank" rel="noopener" class="crew-card tilt-card">
+          <div class="crew-spotlight"></div>
           <div class="crew-media">
             <video class="auto-vid crew-work" muted loop playsinline preload="metadata" poster="assets/videos/loop_true_love_poster.jpg">
               <source src="assets/videos/loop_true_love.mp4" type="video/mp4" />
@@ -632,8 +666,9 @@
           </div>
         </a>
 
-        <!-- Ali Alwan — CG -->
-        <a href="https://www.instagram.com/alo_o80/" target="_blank" rel="noopener" class="crew-card tilt-card reveal" data-ambient="assets/photos/crew_ali.jpg">
+        <!-- Ali Alwan — CG / 3D CGI Artist (Resting: 3D Porsche GT3 RS Video | Hover: Ali Portrait) -->
+        <a href="https://www.instagram.com/alo_o80/" target="_blank" rel="noopener" class="crew-card tilt-card">
+          <div class="crew-spotlight"></div>
           <div class="crew-media">
             <video class="auto-vid crew-work" muted loop playsinline preload="metadata" poster="assets/videos/loop_3d_gt3rs_poster.jpg">
               <source src="assets/videos/loop_3d_gt3rs.mp4" type="video/mp4" />
@@ -654,8 +689,9 @@
           </div>
         </a>
 
-        <!-- Wesam Fahaad — GD -->
-        <a href="https://www.instagram.com/wesamfahaad/" target="_blank" rel="noopener" class="crew-card tilt-card reveal" data-ambient="assets/photos/crew_wesam.jpg">
+        <!-- Wesam Fahaad — GD / Graphic Designer (Resting: Chrome GT-R Art | Hover: Red Wesam Portrait) -->
+        <a href="https://www.instagram.com/wesamfahaad/" target="_blank" rel="noopener" class="crew-card tilt-card">
+          <div class="crew-spotlight"></div>
           <div class="crew-media">
             <img src="assets/photos/wesam_gtr_chrome.jpg" alt="Wesam Fahaad Graphic Art" class="crew-work" loading="lazy" />
             <img src="assets/photos/crew_wesam.jpg" alt="Wesam Fahaad — GD" class="crew-portrait crew-portrait-wesam" loading="lazy" />
@@ -677,12 +713,12 @@
     </div>
   </section>
 
-  <!-- ==================== LIQUID-GLASS FOOTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/mba-logo-white.png" alt="MBA" class="footer-logo" />
-        <span class="footer-tagline" dir="ltr">Motion Becomes Art.</span>
+        <span class="footer-slogan" dir="ltr">MOTION BECOMES <em>Art.</em></span>
       </div>
 
       <div class="footer-links" dir="ltr">
@@ -692,11 +728,11 @@
         <a href="mailto:mba.viiew@gmail.com">Email</a>
       </div>
 
-      <span class="footer-copy" dir="ltr">Copyright © 2026 MBA Media Agency.</span>
+      <span class="footer-copy" dir="ltr">© 2026 MBA — @MBA.IIQ</span>
     </div>
   </footer>
 
-  <!-- Fullscreen Frosted Media Lightbox -->
+  <!-- Cinema Lightbox (Supports Both Looping Videos & High-Res Photos!) -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <div class="lightbox-stage">
