@@ -710,6 +710,35 @@
           </div>
         </a>
       </div>
+
+      <!-- Exclusive MBA Shooter Network Join Banner -->
+      <div class="network-strip" id="network">
+        <div class="net-copy">
+          <span class="ed-tag" dir="ltr"><em>MBA Network</em> — Selective Crew</span>
+          <h3 class="net-title" data-ar="انضم لشبكة مصوّري <span>MBA.</span>" data-en="Join the <span>MBA</span> Shooter Network.">
+            انضم لشبكة مصوّري <span>MBA.</span>
+          </h3>
+          <p class="net-desc" data-ar="نختار نخبة المصوّرين والمونتيرين في كل محافظة بالعراق والخليج للنشر المشترك (Collab) وتوزيع حجوزات التصوير." data-en="Hand-picking elite automotive shooters &amp; editors across Iraq &amp; GCC for Collabs and paid client shoots.">
+            نختار نخبة المصوّرين والمونتيرين في كل محافظة بالعراق والخليج للنشر المشترك (Collab) وتوزيع حجوزات التصوير.
+          </p>
+          <div class="net-perks">
+            <span class="net-perk" data-ar="بغداد • أربيل • البصرة • الخليج" data-en="Baghdad • Erbil • Basra • GCC">بغداد • أربيل • البصرة • الخليج</span>
+            <span class="net-perk" data-ar="نشر مشترك Collab" data-en="Instagram Collab">نشر مشترك Collab</span>
+            <span class="net-perk" data-ar="توزيع حجوزات بنسبة" data-en="Paid Client Shoots">توزيع حجوزات بنسبة</span>
+          </div>
+        </div>
+
+        <div class="net-cta-col">
+          <span class="net-quota">
+            <i class="rec-dot"></i>
+            <span data-ar="مقاعد محدودة للنخبة بكل محافظة" data-en="Limited Seats Per City">مقاعد محدودة للنخبة بكل محافظة</span>
+          </span>
+          <button type="button" id="openNetworkModalBtn" class="btn btn-red btn-lg">
+            <span data-ar="قدّم طلب انضمام" data-en="Apply to Join">قدّم طلب انضمام</span>
+            <span class="dir-arrow">←</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -726,9 +755,10 @@
         <a href="https://wa.me/9647718046415" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://t.me/o3rrn" target="_blank" rel="noopener">Telegram</a>
         <a href="mailto:mba.viiew@gmail.com">Email</a>
+        <button type="button" id="footerJoinBtn" class="footer-join-btn" data-ar="انضم للشبكة" data-en="Join Network">انضم للشبكة</button>
       </div>
 
-      <span class="footer-copy" dir="ltr">© 2026 MBA — @MBA.IIQ</span>
+      <span class="footer-copy" dir="ltr">© 2027 MBA — @MBA.IIQ</span>
     </div>
   </footer>
 
@@ -740,6 +770,78 @@
       <video id="lightboxVideo" autoplay muted loop playsinline controls></video>
     </div>
     <div class="lightbox-caption" id="lightboxCaption" dir="ltr"></div>
+  </div>
+
+  <!-- VIP Shooter Network Application Modal -->
+  <div class="net-modal" id="networkModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="netModalTitle">
+    <div class="net-dialog">
+      <div class="net-dialog-head">
+        <div class="net-dialog-brand">
+          <img src="assets/mba-monogram-red.png" alt="MBA" class="net-dialog-mono" />
+          <div>
+            <span class="net-dialog-kicker" dir="ltr">MBA NETWORK // CREW APPLICATION</span>
+            <h3 id="netModalTitle" data-ar="قدّم للانضمام لشبكة مصوّري MBA" data-en="Apply to the MBA Shooter Network">قدّم للانضمام لشبكة مصوّري MBA</h3>
+          </div>
+        </div>
+        <button type="button" class="net-close" id="networkModalClose" aria-label="Close">×</button>
+      </div>
+
+      <form class="net-form" id="networkForm" novalidate>
+        <p class="net-form-note" data-ar="نراجع الأعمال يدوياً ونختار مصوّرين معتمدين للنشر المشترك (Collab) وحجوزات المحافظات." data-en="Every portfolio is reviewed personally. We select top shooters per city for Collabs and paid client bookings.">
+          نراجع الأعمال يدوياً ونختار مصوّرين معتمدين للنشر المشترك (Collab) وحجوزات المحافظات.
+        </p>
+
+        <div class="ck-block">
+          <label class="ck-label" data-ar="01 — التخصص الأساسي" data-en="01 — Primary Craft">01 — التخصص الأساسي</label>
+          <div class="city-row" id="netRoleChips">
+            <button type="button" class="net-chip active" data-role-ar="تصوير + مونتاج كامل" data-role-en="Shooting + Full Edit" data-ar="تصوير + مونتاج كامل" data-en="Shooting + Full Edit">تصوير + مونتاج كامل</button>
+            <button type="button" class="net-chip" data-role-ar="تصوير فيديو (Reels / 4K)" data-role-en="Video Shooter (4K Reels)" data-ar="تصوير فيديو (Reels / 4K)" data-en="Video Shooter (4K Reels)">تصوير فيديو (Reels / 4K)</button>
+            <button type="button" class="net-chip" data-role-ar="تصوير فوتوغرافي" data-role-en="Automotive Photography" data-ar="تصوير فوتوغرافي" data-en="Automotive Photography">تصوير فوتوغرافي</button>
+            <button type="button" class="net-chip" data-role-ar="مونتاج وتلوين" data-role-en="Editing &amp; Color Grading" data-ar="مونتاج وتلوين" data-en="Editing &amp; Color Grading">مونتاج وتلوين</button>
+            <button type="button" class="net-chip" data-role-ar="3D CGI / VFX" data-role-en="3D CGI / VFX" data-ar="3D CGI / VFX" data-en="3D CGI / VFX">3D CGI / VFX</button>
+          </div>
+        </div>
+
+        <div class="ck-block">
+          <label class="ck-label" data-ar="02 — المحافظة / المدينة" data-en="02 — City / Region">02 — المحافظة / المدينة</label>
+          <div class="city-row" id="netCityChips">
+            <button type="button" class="net-chip active" data-city-ar="بغداد" data-city-en="Baghdad" data-ar="بغداد" data-en="Baghdad">بغداد</button>
+            <button type="button" class="net-chip" data-city-ar="أربيل" data-city-en="Erbil" data-ar="أربيل" data-en="Erbil">أربيل</button>
+            <button type="button" class="net-chip" data-city-ar="البصرة" data-city-en="Basra" data-ar="البصرة" data-en="Basra">البصرة</button>
+            <button type="button" class="net-chip" data-city-ar="السليمانية" data-city-en="Sulaymaniyah" data-ar="السليمانية" data-en="Sulaymaniyah">السليمانية</button>
+            <button type="button" class="net-chip" data-city-ar="النجف / كربلاء" data-city-en="Najaf / Karbala" data-ar="النجف / كربلاء" data-en="Najaf / Karbala">النجف / كربلاء</button>
+            <button type="button" class="net-chip" data-city-ar="الموصل" data-city-en="Mosul" data-ar="الموصل" data-en="Mosul">الموصل</button>
+            <button type="button" class="net-chip" data-city-ar="دبي / الخليج" data-city-en="Dubai / GCC" data-ar="دبي / الخليج" data-en="Dubai / GCC">دبي / الخليج</button>
+            <button type="button" class="net-chip" data-city-ar="أخرى" data-city-en="Other" data-ar="أخرى" data-en="Other">أخرى</button>
+          </div>
+        </div>
+
+        <div class="ck-block ck-inputs-2">
+          <div>
+            <label for="netName" class="ck-label" data-ar="03 — الاسم" data-en="03 — Full Name">03 — الاسم</label>
+            <input id="netName" type="text" class="ck-input" placeholder="مثال: علي حسين" data-ph-ar="مثال: علي حسين" data-ph-en="e.g. Ali Hussein" />
+          </div>
+          <div>
+            <label for="netPortfolio" class="ck-label" data-ar="04 — حساب إنستاغرام أو رابط أعمالك *" data-en="04 — Instagram @Handle or Portfolio *">04 — حساب إنستاغرام أو رابط أعمالك *</label>
+            <input id="netPortfolio" type="text" class="ck-input" dir="ltr" placeholder="@yourhandle / link" data-ph-ar="@yourhandle / رابط أعمالك" data-ph-en="@yourhandle / portfolio link" required />
+          </div>
+        </div>
+
+        <div class="ck-block">
+          <label for="netGear" class="ck-label" data-ar="05 — الكاميرا / المعدّات (اختياري)" data-en="05 — Camera / Gear (Optional)">05 — الكاميرا / المعدّات (اختياري)</label>
+          <input id="netGear" type="text" class="ck-input" placeholder="مثال: Sony A7IV + RS3 + 35mm / Blender" data-ph-ar="مثال: Sony A7IV + RS3 + 35mm / Blender" data-ph-en="e.g. Sony FX3 + RS4 + 35mm / Blender" />
+        </div>
+
+        <p class="net-error" id="netError" role="alert" hidden data-ar="يرجى كتابة حساب إنستاغرام أو رابط أعمالك حتى نراجع مستواك قبل القبول." data-en="Please add your Instagram handle or portfolio link so we can review your work.">
+          يرجى كتابة حساب إنستاغرام أو رابط أعمالك حتى نراجع مستواك قبل القبول.
+        </p>
+
+        <button type="submit" id="sendNetworkWaBtn" class="btn btn-red btn-xl btn-block">
+          <span data-ar="إرسال طلب الانضمام عبر واتساب" data-en="Send Application on WhatsApp">إرسال طلب الانضمام عبر واتساب</span>
+          <span dir="ltr">↗</span>
+        </button>
+      </form>
+    </div>
   </div>
 
   <script src="app.js"></script>
