@@ -410,7 +410,133 @@
 
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      closeNetworkModal();
+    }
+  });
+
+  // =========================================================================
+  // 7B. VIP SHOOTER NETWORK APPLICATION MODAL (WhatsApp Funnel + ?join=1)
+  // =========================================================================
+  const networkModal = document.getElementById("networkModal");
+  const openNetworkBtn = document.getElementById("openNetworkModalBtn");
+  const footerJoinBtn = document.getElementById("footerJoinBtn");
+  const closeNetworkBtn = document.getElementById("networkModalClose");
+  const networkForm = document.getElementById("networkForm");
+  const netName = document.getElementById("netName");
+  const netPortfolio = document.getElementById("netPortfolio");
+  const netGear = document.getElementById("netGear");
+  const netError = document.getElementById("netError");
+
+  let selectedNetRoleAr = "تصوير + مونتاج كامل";
+  let selectedNetRoleEn = "Shooting + Full Edit";
+  let selectedNetCityAr = "بغداد";
+  let selectedNetCityEn = "Baghdad";
+
+  function openNetworkModal() {
+    if (!networkModal) return;
+    networkModal.classList.add("open");
+    networkModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (netError) netError.hidden = true;
+    if (netPortfolio) netPortfolio.classList.remove("input-invalid");
+  }
+
+  function closeNetworkModal() {
+    if (!networkModal || !networkModal.classList.contains("open")) return;
+    networkModal.classList.remove("open");
+    networkModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  if (openNetworkBtn) openNetworkBtn.addEventListener("click", openNetworkModal);
+  if (footerJoinBtn) footerJoinBtn.addEventListener("click", openNetworkModal);
+  if (closeNetworkBtn) closeNetworkBtn.addEventListener("click", closeNetworkModal);
+  if (networkModal) {
+    networkModal.addEventListener("click", (e) => {
+      if (e.target === networkModal) closeNetworkModal();
+    });
+  }
+
+  document.querySelectorAll("#netRoleChips .net-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#netRoleChips .net-chip").forEach((x) => x.classList.remove("active"));
+      btn.classList.add("active");
+      selectedNetRoleAr = btn.dataset.roleAr;
+      selectedNetRoleEn = btn.dataset.roleEn;
+    });
+  });
+
+  document.querySelectorAll("#netCityChips .net-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#netCityChips .net-chip").forEach((x) => x.classList.remove("active"));
+      btn.classList.add("active");
+      selectedNetCityAr = btn.dataset.cityAr;
+      selectedNetCityEn = btn.dataset.cityEn;
+    });
+  });
+
+  if (netPortfolio) {
+    netPortfolio.addEventListener("input", () => {
+      if (netPortfolio.value.trim()) {
+        netPortfolio.classList.remove("input-invalid");
+        if (netError) netError.hidden = true;
+      }
+    });
+  }
+
+  function buildNetworkWhatsAppMessage() {
+    const name = (netName?.value || "").trim();
+    const portfolio = (netPortfolio?.value || "").trim();
+    const gear = (netGear?.value || "").trim();
+
+    if (currentLang === "ar") {
+      const lines = [
+        "مرحباً محمد — طلب انضمام لشبكة مصوّري MBA (MBA Network):",
+        `التخصص: ${selectedNetRoleAr}`,
+        `المدينة: ${selectedNetCityAr}`,
+      ];
+      if (name) lines.push(`الاسم: ${name}`);
+      lines.push(`حساب الأعمال / البورتفوليو: ${portfolio}`);
+      if (gear) lines.push(`المعدّات: ${gear}`);
+      lines.push("جاهز للتعاون (Collab) وحجوزات المحافظة.");
+      return lines.join("\n");
+    } else {
+      const lines = [
+        "Hello Mohamed — MBA Shooter Network Application:",
+        `Craft: ${selectedNetRoleEn}`,
+        `City: ${selectedNetCityEn}`,
+      ];
+      if (name) lines.push(`Name: ${name}`);
+      lines.push(`Portfolio / Instagram: ${portfolio}`);
+      if (gear) lines.push(`Gear: ${gear}`);
+      lines.push("Ready for Collabs & regional bookings.");
+      return lines.join("\n");
+    }
+  }
+
+  if (networkForm) {
+    networkForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const portfolio = (netPortfolio?.value || "").trim();
+      if (!portfolio) {
+        if (netPortfolio) {
+          netPortfolio.classList.add("input-invalid");
+          netPortfolio.focus();
+        }
+        if (netError) netError.hidden = false;
+        return;
+      }
+      const msg = encodeURIComponent(buildNetworkWhatsAppMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+      closeNetworkModal();
+    });
+  }
+
+  // Expose helper for QA verification
+  window.__mbaNetworkBuildMsg = buildNetworkWhatsAppMessage;
 
   // =========================================================================
   // 8. BILINGUAL INSTANT SWITCHER (AR RTL <-> EN LTR)
@@ -446,5 +572,9 @@
     applyLanguage("en");
   } else {
     updatePreview();
+  }
+
+  if (urlParams.get("join") === "1") {
+    openNetworkModal();
   }
 })();
